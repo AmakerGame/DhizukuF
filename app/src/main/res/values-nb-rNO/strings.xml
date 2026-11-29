@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">Ikon i Material-stil av BinTianqi (Dhizuku-diskusjon #318). Tilgjengelig på alle Android-versjoner appen støtter.</string>
     <string name="owner_data_warning_title">Data kan bli slettet</string>
     <string name="owner_data_warning_dsp">Aktivering via Shizuku hopper over Androids kontroll av andre brukere og profiler som ADB gjør. En enhet med Device Owner kan ikke ha et Private Space: Android sletter det sammen med ALLE dataene i det, og dette kan ikke angres. Jobbprofiler og andre brukere kan også bli berørt. Ta sikkerhetskopi eller flytt dataene dine først, eller bruk ADB, som nekter å fortsette når det finnes andre brukere.</string>
-    <string name="owner_data_warning_profiles">Profiler funnet på denne enheten (et Private Space telles også): %1$d.</string>
+    <string name="owner_data_warning_profiles">Andre brukere og profiler funnet på denne enheten (et Private Space telles også): %1$d.</string>
     <string name="owner_data_warning_continue">Jeg forstår, fortsett</string>
     <string name="error_set_administrator">Kunne ikke angi administrator. Sjekk systemkonfigurasjonen.</string>
     <string name="secret_code_open">Åpne med hemmelig kode</string>

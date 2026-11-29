@@ -993,7 +993,14 @@ private fun LazyItemScope.DeactivateWidget() {
             try {
                 @Suppress("DEPRECATION")
                 if (DhizukuState.state.isProfileOwner) {
-                    manager.clearProfileOwner(DhizukuState.admin)
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+                        manager.clearProfileOwner(DhizukuState.admin)
+                    } else {
+                        // Android 6: the method exists but is not in the public SDK.
+                        DevicePolicyManager::class.java
+                            .getMethod("clearProfileOwner", android.content.ComponentName::class.java)
+                            .invoke(manager, DhizukuState.admin)
+                    }
                 } else {
                     manager.clearDeviceOwnerApp(context.packageName)
                 }

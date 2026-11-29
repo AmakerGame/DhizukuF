@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">Material stílusú ikon BinTianqitől (Dhizuku 318. számú vita). Az alkalmazás által támogatott minden Android-verzión elérhető.</string>
     <string name="owner_data_warning_title">Az adatok törölhetők</string>
     <string name="owner_data_warning_dsp">A Shizukun keresztüli aktiválás kihagyja az ADB által végzett ellenőrzést más felhasználókra és profilokra. A Device Ownerrel rendelkező eszközön nem lehet Private Space: az Android törli az ÖSSZES benne lévő adattal együtt, és ez nem vonható vissza. Érintettek lehetnek a munkaprofilok és más felhasználók is. Előbb készítsen biztonsági másolatot vagy költöztesse az adatait, vagy használja az ADB-t, amely más felhasználók esetén nem folytatja.</string>
-    <string name="owner_data_warning_profiles">Az eszközön talált profilok (a Private Space is számít): %1$d.</string>
+    <string name="owner_data_warning_profiles">Az eszközön talált további felhasználók és profilok (a Private Space is számít): %1$d.</string>
     <string name="owner_data_warning_continue">Megértettem, folytatom</string>
     <string name="error_set_administrator">Nem sikerült beállítani a rendszergazdát. Ellenőrizze a rendszerkonfigurációt.</string>
     <string name="secret_code_open">Megnyitás titkos kóddal</string>

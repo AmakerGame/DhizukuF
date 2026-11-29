@@ -35,6 +35,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -42,6 +43,7 @@ import kotlinx.coroutines.launch
 
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import com.EdS.DhizukuF.data.account.repo.UserService
 
 import org.xmlpull.v1.XmlPullParserException
 
@@ -53,6 +55,8 @@ import rikka.shizuku.ShizukuBinderWrapper
 
 class ActivateViewModel : ViewModel(), KoinComponent {
     private val context by inject<Context>()
+
+    private val userService by inject<UserService>()
 
     private val packageManager by lazy {
         context.packageManager
@@ -118,6 +122,20 @@ class ActivateViewModel : ViewModel(), KoinComponent {
     }
 
     private var activateJob: Job? = null
+
+    /**
+     * How many OTHER users and profiles are on the device (secondary users, work profile, clone, Private Space).
+     * Asked from the system through Shizuku, which sees every user; if that is not possible, the profiles that
+     * this user can see are counted instead, which is less complete but never fails.
+     */
+    suspend fun countOtherUsers(): Int = withContext(Dispatchers.IO) {
+        runCatching { userService.getActiveUserCount() - 1 }.getOrElse {
+            runCatching {
+                val um = context.getSystemService(Context.USER_SERVICE) as android.os.UserManager
+                um.userProfiles.size - 1
+            }.getOrDefault(0)
+        }.coerceAtLeast(0)
+    }
 
     fun cancel() {
         activateJob?.cancel()

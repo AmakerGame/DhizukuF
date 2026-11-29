@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">Pictogramă în stil Material de BinTianqi (discuția Dhizuku nr. 318). Disponibilă pe toate versiunile de Android acceptate de aplicație.</string>
     <string name="owner_data_warning_title">Datele pot fi șterse</string>
     <string name="owner_data_warning_dsp">Activarea prin Shizuku sare peste verificarea altor utilizatori și profiluri pe care o face ADB. Un dispozitiv cu Device Owner nu poate avea un Private Space: Android îl șterge împreună cu TOATE datele din el, iar acest lucru nu poate fi anulat. Pot fi afectate și profilurile de serviciu și alți utilizatori. Fă mai întâi o copie de rezervă sau mută-ți datele ori folosește ADB, care refuză să continue când există alți utilizatori.</string>
-    <string name="owner_data_warning_profiles">Profiluri găsite pe acest dispozitiv (un Private Space se numără și el): %1$d.</string>
+    <string name="owner_data_warning_profiles">Alți utilizatori și profiluri găsite pe acest dispozitiv (un Private Space se numără și el): %1$d.</string>
     <string name="owner_data_warning_continue">Am înțeles, continuă</string>
     <string name="error_set_administrator">Setarea administratorului a eșuat. Verifică configurația sistemului.</string>
     <string name="secret_code_open">Deschidere cu cod secret</string>

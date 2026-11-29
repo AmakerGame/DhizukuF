@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">Alamar salon Material daga BinTianqi (tattaunawar Dhizuku #318). Tana nan a duk nau\'ikan Android da manhajar ke tallafawa.</string>
     <string name="owner_data_warning_title">Ana iya share bayanai</string>
     <string name="owner_data_warning_dsp">Kunnawa ta Shizuku na tsallake binciken Android game da sauran masu amfani da bayanan martaba da ADB ke yi. Na\'ura mai Device Owner ba za ta iya samun Private Space ba: Android na share shi tare da DUKKAN bayanan da ke ciki, kuma ba za a iya mayarwa ba. Bayanan martabar aiki da sauran masu amfani ma na iya shafuwa. Fara ajiye ko mayar da bayananka, ko ka yi amfani da ADB wanda ke ƙin ci gaba idan akwai sauran masu amfani.</string>
-    <string name="owner_data_warning_profiles">Bayanan martaba da aka samu a wannan na\'ura (Private Space ma ana ƙirgawa): %1$d.</string>
+    <string name="owner_data_warning_profiles">Sauran masu amfani da bayanan martaba da aka samu a wannan na\'ura (Private Space ma ana ƙirgawa): %1$d.</string>
     <string name="owner_data_warning_continue">Na gane, a ci gaba</string>
     <string name="error_set_administrator">An kasa saita Administrator. Da fatan za a duba saitunan tsarin.</string>
     <string name="secret_code_open">Buɗewa da lambar sirri</string>

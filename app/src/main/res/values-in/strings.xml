@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">Ikon bergaya Material oleh BinTianqi (diskusi Dhizuku #318). Tersedia di semua versi Android yang didukung aplikasi ini.</string>
     <string name="owner_data_warning_title">Data dapat terhapus</string>
     <string name="owner_data_warning_dsp">Aktivasi lewat Shizuku melewati pemeriksaan Android terhadap pengguna dan profil lain yang dilakukan ADB. Perangkat dengan Device Owner tidak boleh memiliki Private Space: Android menghapusnya beserta SEMUA data di dalamnya, dan ini tidak dapat dibatalkan. Profil kerja dan pengguna lain juga bisa terdampak. Cadangkan atau pindahkan data Anda terlebih dahulu, atau gunakan ADB yang menolak melanjutkan jika ada pengguna lain.</string>
-    <string name="owner_data_warning_profiles">Profil yang ditemukan di perangkat ini (Private Space juga dihitung): %1$d.</string>
+    <string name="owner_data_warning_profiles">Pengguna dan profil lain yang ditemukan di perangkat ini (Private Space juga dihitung): %1$d.</string>
     <string name="owner_data_warning_continue">Saya mengerti, lanjutkan</string>
     <string name="error_set_administrator">Gagal menetapkan Administrator. Periksa konfigurasi sistem Anda.</string>
     <string name="secret_code_open">Buka dengan kode rahasia</string>

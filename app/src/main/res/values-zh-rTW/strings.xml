@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">BinTianqi 設計的 Material 風格圖示（Dhizuku 討論 #318）。適用於本應用程式支援的所有 Android 版本。</string>
     <string name="owner_data_warning_title">資料可能被刪除</string>
     <string name="owner_data_warning_dsp">透過 Shizuku 啟用會略過 ADB 所做的其他使用者與設定檔檢查。已有 Device Owner 的裝置無法擁有 Private Space：Android 會連同其中所有資料一併刪除，且無法復原。工作設定檔與其他使用者也可能受影響。請先備份或轉移資料，或使用 ADB——存在其他使用者時它會拒絕繼續。</string>
-    <string name="owner_data_warning_profiles">在此裝置上找到的設定檔數量（Private Space 也計入）：%1$d。</string>
+    <string name="owner_data_warning_profiles">在此裝置上找到的其他使用者與設定檔數量（Private Space 也計入）：%1$d。</string>
     <string name="owner_data_warning_continue">我了解，繼續</string>
     <string name="error_set_administrator">無法設定管理員。請檢查系統設定。</string>
     <string name="secret_code_open">以暗碼開啟</string>

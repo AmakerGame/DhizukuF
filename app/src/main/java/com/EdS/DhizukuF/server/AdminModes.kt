@@ -29,8 +29,8 @@ object AdminModes {
 
     /**
      * Profile Owner / Device Owner provisioning. The DPM owner APIs exist only
-     * from API 21 (Android 5.0); the app's minimum is API 24 because Compose
-     * and androidx.navigation need it, so in practice this is always true —
+     * from API 21 (Android 5.0); the app's minimum is API 23 (Compose needs it),
+     * so in practice this is always true —
      * it is kept explicit so the rule survives a future minSdk change.
      */
     val ownerProvisioning: Boolean

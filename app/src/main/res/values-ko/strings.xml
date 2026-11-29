@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">BinTianqi의 Material 스타일 아이콘(Dhizuku 토론 #318). 앱이 지원하는 모든 Android 버전에서 사용할 수 있습니다.</string>
     <string name="owner_data_warning_title">데이터가 삭제될 수 있습니다</string>
     <string name="owner_data_warning_dsp">Shizuku를 통한 활성화는 ADB가 수행하는 다른 사용자 및 프로필 확인을 건너뜁니다. Device Owner가 있는 기기에는 Private Space를 둘 수 없습니다. Android는 Private Space를 그 안의 모든 데이터와 함께 삭제하며 되돌릴 수 없습니다. 작업 프로필과 다른 사용자도 영향을 받을 수 있습니다. 먼저 데이터를 백업하거나 옮기거나, 다른 사용자가 있으면 진행을 거부하는 ADB를 사용하세요.</string>
-    <string name="owner_data_warning_profiles">이 기기에서 발견된 프로필(Private Space 포함): %1$d개</string>
+    <string name="owner_data_warning_profiles">이 기기에서 발견된 다른 사용자 및 프로필(Private Space 포함): %1$d개</string>
     <string name="owner_data_warning_continue">이해했습니다, 계속</string>
     <string name="error_set_administrator">관리자를 설정하지 못했습니다. 시스템 구성을 확인하세요.</string>
     <string name="secret_code_open">비밀 코드로 열기</string>

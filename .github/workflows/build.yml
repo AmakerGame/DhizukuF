@@ -23,7 +23,7 @@ jobs:
         # then stops with a confusing message about project directories.
         run: |
           missing=0
-          for d in app hub hidden-api dish-client keystore; do
+          for d in app hub hidden-api dish-client keystore scripts; do
             if [ ! -d "$d" ]; then
               echo "::error::Folder '$d' is missing in the repository. If .gitignore hides it, add it with: git add -f $d"
               missing=1
@@ -62,11 +62,18 @@ jobs:
       - name: Build
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --warning-mode=all assembleRelease
+          ./gradlew --no-daemon --warning-mode=all assembleRelease bundleRelease
           cp -f app/build/outputs/apk/release/app-release.apk ${{ env.repo }}-${{ env.version }}@${{ env.commit }}.apk
+          cp -f app/build/outputs/bundle/release/app-release.aab ${{ env.repo }}-${{ env.version }}@${{ env.commit }}.aab
+
+      - name: Build APKS (signed APK set)
+        run: sh scripts/build-apks.sh ${{ env.repo }}-${{ env.version }}@${{ env.commit }}.aab ${{ env.repo }}-${{ env.version }}@${{ env.commit }}.apks
 
       - name: Upload
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.repo }}-${{ env.version }}@${{ env.commit }}
-          path: ${{ env.repo }}-${{ env.version }}@${{ env.commit }}.apk
+          path: |
+            ${{ env.repo }}-${{ env.version }}@${{ env.commit }}.apk
+            ${{ env.repo }}-${{ env.version }}@${{ env.commit }}.apks
+            ${{ env.repo }}-${{ env.version }}@${{ env.commit }}.aab

@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">BinTianqi\'ning Material uslubidagi ikonkasi (Dhizuku muhokamasi #318). Ilova qo\'llab-quvvatlaydigan barcha Android versiyalarida mavjud.</string>
     <string name="owner_data_warning_title">Ma\'lumotlar o\'chirilishi mumkin</string>
     <string name="owner_data_warning_dsp">Shizuku orqali faollashtirish ADB bajaradigan boshqa foydalanuvchilar va profillarni tekshirishni o\'tkazib yuboradi. Device Owner bor qurilmada Private Space bo\'lishi mumkin emas: Android uni ichidagi BARCHA ma\'lumotlar bilan birga o\'chiradi va buni bekor qilib bo\'lmaydi. Ish profillari va boshqa foydalanuvchilar ham zarar ko\'rishi mumkin. Avval ma\'lumotlaringizni zaxiralang yoki ko\'chiring, yoki boshqa foydalanuvchilar bo\'lsa davom etishdan bosh tortadigan ADB\'dan foydalaning.</string>
-    <string name="owner_data_warning_profiles">Ushbu qurilmada topilgan profillar (Private Space ham hisobga olinadi): %1$d.</string>
+    <string name="owner_data_warning_profiles">Ushbu qurilmada topilgan boshqa foydalanuvchilar va profillar (Private Space ham hisobga olinadi): %1$d.</string>
     <string name="owner_data_warning_continue">Tushundim, davom etish</string>
     <string name="error_set_administrator">Administratorni o\'rnatib bo\'lmadi. Tizim sozlamalarini tekshiring.</string>
     <string name="secret_code_open">Maxfiy kod bilan ochish</string>

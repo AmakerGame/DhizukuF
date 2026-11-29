@@ -3,6 +3,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="ExportedContentProvider,ForegroundServicesPolicy,ScopedStorage,QueryAllPackagesPermission,PackageVisibilityPolicy,ProtectedPermissions,SystemPermissionTypo,UnusedAttribute">
 
+    <!-- The app runs on Android 6 (API 23). These libraries declare a higher minSdk but work on 23 (as in upstream). -->
+    <uses-sdk tools:overrideLibrary="
+        androidx.navigation,
+        androidx.navigation.common,
+        androidx.navigation.compose,
+        rikka.shizuku.api" />
+
     <permission
         android:name="${applicationId}.permission.API"
         android:description="@string/permission_description"

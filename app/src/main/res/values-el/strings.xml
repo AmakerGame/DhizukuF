@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">Εικονίδιο τύπου Material από τον BinTianqi (συζήτηση Dhizuku #318). Διαθέσιμο σε όλες τις εκδόσεις Android που υποστηρίζει η εφαρμογή.</string>
     <string name="owner_data_warning_title">Τα δεδομένα μπορεί να διαγραφούν</string>
     <string name="owner_data_warning_dsp">Η ενεργοποίηση μέσω Shizuku παρακάμπτει τον έλεγχο του Android για άλλους χρήστες και προφίλ που κάνει το ADB. Μια συσκευή με Device Owner δεν μπορεί να έχει Private Space: το Android το διαγράφει μαζί με ΟΛΑ τα δεδομένα του και αυτό δεν αναιρείται. Μπορεί να επηρεαστούν και προφίλ εργασίας και άλλοι χρήστες. Δημιουργήστε πρώτα αντίγραφο ασφαλείας ή μεταφέρετε τα δεδομένα σας, ή χρησιμοποιήστε ADB, που αρνείται να συνεχίσει όταν υπάρχουν άλλοι χρήστες.</string>
-    <string name="owner_data_warning_profiles">Προφίλ που βρέθηκαν σε αυτή τη συσκευή (μετράει και το Private Space): %1$d.</string>
+    <string name="owner_data_warning_profiles">Άλλοι χρήστες και προφίλ που βρέθηκαν σε αυτή τη συσκευή (μετράει και το Private Space): %1$d.</string>
     <string name="owner_data_warning_continue">Κατάλαβα, συνέχεια</string>
     <string name="error_set_administrator">Αποτυχία ορισμού διαχειριστή. Ελέγξτε τις ρυθμίσεις του συστήματος.</string>
     <string name="secret_code_open">Άνοιγμα με μυστικό κωδικό</string>

@@ -15,12 +15,26 @@
 | --- | --- |
 | Package | `com.EdS.DhizukuF` |
 | Version | See [`version.properties`](version.properties) |
-| Android | 7.0+ |
+| Android | 6.0+ |
 | License | [GNU GPL v3](LICENSE) |
 
 > [!NOTE]
 > Unofficial fork — not affiliated with the original Dhizuku project.
 > Upstream README: [docs/README_ORIGINAL.md](docs/README_ORIGINAL.md).
+
+## Downloads
+
+Every [release](https://github.com/AmakerGame/DhizukuF/releases/latest) has:
+
+| File | What it is |
+| --- | --- |
+| `DhizukuF-vX.Y.Z.apk` | The app. One file, installs everywhere from Android 6.0 |
+| `DhizukuF-Hub-vX.Y.Z.apk` | The compatibility hub (see [docs/HUB.md](docs/HUB.md)) |
+| `DhizukuF-vX.Y.Z.apks` | Signed APK set made from the bundle with [bundletool](https://github.com/google/bundletool): the base APK plus the variants for Android 10 and 12L. For installers that read `.apks` (SAI, Obtainium with a file source) or `bundletool install-apks --apks=DhizukuF-vX.Y.Z.apks` |
+| `DhizukuF-vX.Y.Z.aab` | The Android App Bundle the `.apks` is built from |
+
+The `.apks` is built by `scripts/build-apks.sh` (it also runs on every push), signed with the same key as the APK, and keeps every language
+in the base split, so changing the system language later does not need a reinstall.
 
 ## Screenshots
 

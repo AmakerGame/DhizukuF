@@ -281,7 +281,7 @@
     <string name="icon_material3_desc">BinTianqi による Material スタイルのアイコン(Dhizuku ディスカッション #318)。アプリが対応するすべての Android バージョンで使えます。</string>
     <string name="owner_data_warning_title">データが削除される可能性があります</string>
     <string name="owner_data_warning_dsp">Shizuku 経由の有効化では、ADB が行う他のユーザーやプロファイルの確認が省略されます。Device Owner のある端末には Private Space を置けません。Android は Private Space を中のすべてのデータごと削除し、元に戻せません。仕事用プロファイルや他のユーザーにも影響する場合があります。先にデータをバックアップまたは移動するか、他のユーザーがいると続行を拒否する ADB を使ってください。</string>
-    <string name="owner_data_warning_profiles">この端末で見つかったプロファイル(Private Space も数えます): %1$d</string>
+    <string name="owner_data_warning_profiles">この端末で見つかった他のユーザーとプロファイル(Private Space も数えます): %1$d</string>
     <string name="owner_data_warning_continue">理解して続行</string>
     <string name="error_set_administrator">管理者の設定に失敗しました。システム構成を確認してください。</string>
     <string name="secret_code_open">シークレットコードで開く</string>

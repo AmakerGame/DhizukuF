@@ -10,8 +10,25 @@
   and turning the secret code off brings the icon back, so you can never lock yourself out. On a device
   without a phone app (many TV boxes) the switch cannot be turned on, because the code could not be dialed.
 
+- **Android 6.0 support**: the minimum is now API 23 (it was 24), like upstream Dhizuku. DhizukuF itself, the Hub and
+  the `dish` command line work from Android 6.0; a few dish commands that need Android 7 or 8 (`reboot`, `suspend`,
+  `bugreport`, `owner-info`, `org-name`, `vpn`, `backup`, ...) answer *Not supported on this Android version* there.
+- **`.apks` and `.aab` in every release**: `DhizukuF-vX.Y.Z.apks` is a signed APK set built with bundletool
+  (`scripts/build-apks.sh`), next to the AAB it comes from. Every language stays in the base split. The CI build makes
+  the same files on every push.
+
 ### Fixed
 
+- **Android 6.0 crashes removed**: the settings, the logs and the dish registry used Direct Boot storage
+  (`createDeviceProtectedStorageContext`, Android 7+) without a check, which would have crashed the app at start on
+  Android 6. They fall back to the normal storage there. The permission icon has a fallback below Android 7.
+  Core library desugaring is on again (Java 8 classes on Android 6).
+- **Delegated scopes (Android 8+)**: removing an app tried to clear them on every Android version; the original's
+  version check was lost and is back.
+- **Data-loss warning counts every user**: the Shizuku activation warning now asks Android (through Shizuku)
+  how many other users and profiles exist — secondary users, work profile, clone, Private Space — instead of
+  only the profiles of the current user, so it no longer says "0" when other users are present
+  ([Dhizuku #359](https://github.com/iamr0s/Dhizuku/issues/359)).
 - **Secret code and receiver filter restored**: the dial code of the original Dhizuku was lost in the fork,
   and `DaemonReceiver` synced on *every* device-admin broadcast (each wrong screen-lock attempt included).
   It now reacts only to boot, device-admin and owner-change broadcasts.
@@ -22,11 +39,15 @@
 - **Untranslated texts**: the data-loss warning of the Shizuku activation, the service notification,
   the open-source licenses card, the *Security* title and the new options are now translated in all
   languages (Manchu `mnc` still falls back to English for these).
+- **Terms** ([docs/TERMS.md](docs/TERMS.md)): new sections on the lockout risk of the screen-lock protection and
+  on the removal of other users when a device policy controller is set (as in upstream 2.13.1).
 - **Issue forms**: the version hint is `2.1.0 (17)` and the forms point to the current release.
 
 ### Updated
 
-- Android Gradle Plugin 9.5.2, Compose 1.12.1, KSP 2.3.14, AndroidHiddenApiBypass 6.2, Gradle 9.9.2.
+- **Dhizuku-API 0.3.0** (upstream Dhizuku 2.13.1): fixes the user service failing to start on Android 8.x and
+  reports why a user service failed instead of waiting forever.
+- Android Gradle Plugin 9.5.3, Compose 1.12.1, KSP 2.3.14, AndroidHiddenApiBypass 6.2, Gradle 9.9.2.
 - QR provisioning code in [docs/ADMINISTRATOR.md](docs/ADMINISTRATOR.md) now points to **v2.1.0**
   (the signing checksum is unchanged).
 

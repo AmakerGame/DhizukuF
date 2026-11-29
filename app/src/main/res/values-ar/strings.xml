@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">أيقونة بتصميم Material من BinTianqi (نقاش Dhizuku رقم 318). متاحة في كل إصدارات Android التي يدعمها التطبيق.</string>
     <string name="owner_data_warning_title">قد تُحذف البيانات</string>
     <string name="owner_data_warning_dsp">التفعيل عبر Shizuku يتخطى فحص Android للمستخدمين والملفات الشخصية الأخرى الذي يجريه ADB. لا يمكن لجهاز لديه Device Owner أن يحتوي على Private Space: يحذفه Android مع جميع البيانات بداخله ولا يمكن التراجع عن ذلك. قد تتأثر أيضًا ملفات العمل والمستخدمون الآخرون. انسخ بياناتك احتياطيًا أو انقلها أولًا، أو استخدم ADB الذي يرفض المتابعة عند وجود مستخدمين آخرين.</string>
-    <string name="owner_data_warning_profiles">الملفات الشخصية الموجودة على هذا الجهاز (تُحتسب Private Space أيضًا): %1$d.</string>
+    <string name="owner_data_warning_profiles">المستخدمون والملفات الشخصية الأخرى على هذا الجهاز (تُحتسب Private Space أيضًا): %1$d.</string>
     <string name="owner_data_warning_continue">أفهم، متابعة</string>
     <string name="error_set_administrator">تعذّر تعيين المسؤول. يرجى التحقق من إعدادات النظام.</string>
     <string name="secret_code_open">الفتح برمز سري</string>

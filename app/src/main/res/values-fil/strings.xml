@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">Icon na estilong Material ni BinTianqi (talakayan ng Dhizuku #318). Available sa lahat ng bersyon ng Android na sinusuportahan ng app.</string>
     <string name="owner_data_warning_title">Maaaring mabura ang data</string>
     <string name="owner_data_warning_dsp">Nilalaktawan ng pag-activate sa pamamagitan ng Shizuku ang pagsusuri ng Android sa ibang user at profile na ginagawa ng ADB. Ang device na may Device Owner ay hindi puwedeng magkaroon ng Private Space: binubura ito ng Android kasama ang LAHAT ng data sa loob, at hindi na ito mababawi. Maaari ring maapektuhan ang mga work profile at iba pang user. Mag-back up o ilipat muna ang iyong data, o gamitin ang ADB na tumatangging magpatuloy kapag may ibang user.</string>
-    <string name="owner_data_warning_profiles">Mga profile na nakita sa device na ito (kasama ang Private Space): %1$d.</string>
+    <string name="owner_data_warning_profiles">Ibang user at profile na nakita sa device na ito (kasama ang Private Space): %1$d.</string>
     <string name="owner_data_warning_continue">Naiintindihan ko, magpatuloy</string>
     <string name="error_set_administrator">Nabigong itakda ang Administrator. Pakisuri ang configuration ng system.</string>
     <string name="secret_code_open">Buksan gamit ang lihim na code</string>

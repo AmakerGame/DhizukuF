@@ -28,7 +28,7 @@ android {
 
     defaultConfig {
         applicationId = "com.rosan.dhizuku"
-        minSdk = 24
+        minSdk = 23
         targetSdk = compileSdk
         versionCode = versionProps.getProperty("versionCode").toInt()
         versionName = versionProps.getProperty("versionName")

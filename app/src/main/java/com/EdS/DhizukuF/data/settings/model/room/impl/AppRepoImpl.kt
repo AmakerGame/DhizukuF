@@ -1,6 +1,7 @@
 package com.EdS.DhizukuF.data.settings.model.room.impl
 
 import android.app.admin.DevicePolicyManager
+import android.os.Build
 import android.content.Context
 import com.EdS.DhizukuF.data.settings.model.room.dao.AppDao
 import com.EdS.DhizukuF.data.settings.model.room.entity.AppEntity
@@ -53,6 +54,8 @@ class AppRepoImpl(
     }
 
     private fun clearDelegatedScopes(entity: AppEntity) {
+        // Delegated scopes exist since Android 8 (API 26).
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         if (!DhizukuState.state.isOwner) return
         val packageNames = packageManager.getPackagesForUid(entity.uid) ?: emptyArray()
         packageNames.forEach {

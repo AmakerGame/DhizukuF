@@ -203,7 +203,10 @@ object LogManager {
         storeInstance?.let { return it }
         val context = appContext ?: return null
         // Device protected storage: the journal also works before the first unlock, like the settings do.
-        val base = if (context.isDeviceProtectedStorage) context else context.createDeviceProtectedStorageContext()
+        // (Android 6 has no device protected storage and nothing is locked there.)
+        val base = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && !context.isDeviceProtectedStorage)
+            context.createDeviceProtectedStorageContext()
+        else context
         return synchronized(this) {
             storeInstance ?: LogStore(File(File(base.filesDir, "logs"), "dhizukuf.log")).also { storeInstance = it }
         }

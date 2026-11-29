@@ -61,6 +61,13 @@ class ShizukuUserService(private val context: Context) : UserService {
         }
     }
 
+    override suspend fun getActiveUserCount(): Int = requireShizukuPermissionGranted(context) {
+        // excludePartial, excludeDying (and excludePreCreated on Android 11+): users that are going away do not count.
+        (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+            userManager.getUsers(true, true, true)
+        else userManager.getUsers(true)).size
+    }
+
     override suspend fun getAccountAuthenticators(userId: Int): List<AccountAuthenticatorEntity> =
         requireShizukuPermissionGranted(context) {
             val flags = 0x00000200L // PackageManager.MATCH_DISABLED_COMPONENTS

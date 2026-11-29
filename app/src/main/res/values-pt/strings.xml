@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">Ícone em estilo Material de BinTianqi (discussão n.º 318 do Dhizuku). Disponível em todas as versões do Android suportadas pela aplicação.</string>
     <string name="owner_data_warning_title">Os dados podem ser eliminados</string>
     <string name="owner_data_warning_dsp">A ativação através do Shizuku ignora a verificação de outros utilizadores e perfis que o ADB faz. Um dispositivo com Device Owner não pode ter um Private Space: o Android elimina-o juntamente com TODOS os dados no seu interior e isto não pode ser anulado. Os perfis de trabalho e outros utilizadores também podem ser afetados. Faça primeiro uma cópia de segurança ou mova os seus dados, ou use o ADB, que se recusa a continuar quando existem outros utilizadores.</string>
-    <string name="owner_data_warning_profiles">Perfis encontrados neste dispositivo (um Private Space também conta): %1$d.</string>
+    <string name="owner_data_warning_profiles">Outros utilizadores e perfis encontrados neste dispositivo (um Private Space também conta): %1$d.</string>
     <string name="owner_data_warning_continue">Compreendo, continuar</string>
     <string name="error_set_administrator">Falha ao definir o administrador. Verifique a configuração do sistema.</string>
     <string name="secret_code_open">Abrir com um código secreto</string>

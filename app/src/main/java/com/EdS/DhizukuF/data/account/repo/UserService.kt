@@ -11,6 +11,12 @@ interface UserService {
 
     suspend fun getUsers(): List<UserEntity>
 
+    /**
+     * How many users and profiles exist, counted the way Android counts them for its "several users" check:
+     * secondary users, work profiles, clones and a Private Space, but not users that are being removed.
+     */
+    suspend fun getActiveUserCount(): Int
+
     suspend fun getAccountAuthenticators(userId: Int): List<AccountAuthenticatorEntity>
 
     suspend fun getAccounts(userId: Int): List<AccountEntity>

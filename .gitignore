@@ -19,3 +19,4 @@
 /keystore/
 
 __pycache__/
+/gradle/gradle-daemon-jvm.properties

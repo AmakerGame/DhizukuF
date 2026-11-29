@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">Icon im Material-Stil von BinTianqi (Dhizuku-Diskussion Nr. 318). Auf allen von der App unterstützten Android-Versionen verfügbar.</string>
     <string name="owner_data_warning_title">Daten können gelöscht werden</string>
     <string name="owner_data_warning_dsp">Die Aktivierung über Shizuku überspringt die Prüfung auf weitere Nutzer und Profile, die ADB durchführt. Ein Gerät mit Device Owner kann keinen Private Space haben: Android löscht ihn samt ALLEN darin enthaltenen Daten, und das lässt sich nicht rückgängig machen. Auch Arbeitsprofile und andere Nutzer können betroffen sein. Sichere oder verschiebe zuerst deine Daten oder nutze ADB, das bei weiteren Nutzern nicht fortfährt.</string>
-    <string name="owner_data_warning_profiles">Auf diesem Gerät gefundene Profile (ein Private Space zählt mit): %1$d.</string>
+    <string name="owner_data_warning_profiles">Auf diesem Gerät gefundene weitere Nutzer und Profile (ein Private Space zählt mit): %1$d.</string>
     <string name="owner_data_warning_continue">Verstanden, weiter</string>
     <string name="error_set_administrator">Administrator konnte nicht festgelegt werden. Bitte prüfe die Systemkonfiguration.</string>
     <string name="secret_code_open">Mit Geheimcode öffnen</string>

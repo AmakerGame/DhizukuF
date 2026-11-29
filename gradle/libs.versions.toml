@@ -11,7 +11,7 @@
 # https://androidx.dev/storage/compose-compiler/repository/
 
 [versions]
-agp = "9.5.2"
+agp = "9.5.3"
 kotlin = "2.4.21"
 compose = "1.12.1"
 room = "2.8.5"
@@ -71,5 +71,8 @@ rikka-shizuku-provider = { group = "dev.rikka.shizuku", name = "provider", versi
 
 # Dhizuku-API (Maven Central, published from https://github.com/iamr0s/Dhizuku-API)
 # Alternative via JitPack: com.github.iamr0s.Dhizuku-API:dhizuku-api:<tag>
-iamr0s-dhizuku-api = { group = "io.github.iamr0s", name = "Dhizuku-SERVER_API", version = "0.2.0" }
+iamr0s-dhizuku-api = { group = "io.github.iamr0s", name = "Dhizuku-SERVER_API", version = "0.3.0" }
 
+# Core library desugaring (Android 6 has no java.time / java.util.function)
+# https://developer.android.com/studio/write/java8-support#library-desugaring
+desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version = "2.1.5" }

@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">Ikona v štýle Material od BinTianqi (diskusia Dhizuku č. 318). K dispozícii vo všetkých verziách Androidu, ktoré aplikácia podporuje.</string>
     <string name="owner_data_warning_title">Údaje môžu byť odstránené</string>
     <string name="owner_data_warning_dsp">Aktivácia cez Shizuku preskakuje kontrolu ďalších používateľov a profilov, ktorú robí ADB. Zariadenie s Device Owner nemôže mať Private Space: Android ho odstráni spolu so VŠETKÝMI údajmi v ňom a nedá sa to vrátiť späť. Dotknuté môžu byť aj pracovné profily a ďalší používatelia. Najprv údaje zálohujte alebo presuňte, alebo použite ADB, ktorý pri existencii ďalších používateľov odmietne pokračovať.</string>
-    <string name="owner_data_warning_profiles">Profily nájdené v tomto zariadení (Private Space sa tiež počíta): %1$d.</string>
+    <string name="owner_data_warning_profiles">Ďalší používatelia a profily nájdené v tomto zariadení (Private Space sa tiež počíta): %1$d.</string>
     <string name="owner_data_warning_continue">Rozumiem, pokračovať</string>
     <string name="error_set_administrator">Nastavenie správcu zlyhalo. Skontrolujte konfiguráciu systému.</string>
     <string name="secret_code_open">Otvoriť tajným kódom</string>

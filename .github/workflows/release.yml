@@ -20,7 +20,7 @@ jobs:
         # then stops with a confusing message about project directories.
         run: |
           missing=0
-          for d in app hub hidden-api dish-client keystore; do
+          for d in app hub hidden-api dish-client keystore scripts; do
             if [ ! -d "$d" ]; then
               echo "::error::Folder '$d' is missing in the repository. If .gitignore hides it, add it with: git add -f $d"
               missing=1
@@ -57,15 +57,24 @@ jobs:
         continue-on-error: true
         run: sh dish-client/build.sh
 
-      - name: Build Release APK
+      - name: Build Release APK and AAB
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon assembleRelease
+          ./gradlew --no-daemon assembleRelease bundleRelease
 
-      - name: Rename APK
+      - name: Rename APK and AAB
         run: |
           mv app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/DhizukuF-${{ github.ref_name }}.apk
           cp hub/build/outputs/apk/release/hub-release.apk hub/build/outputs/apk/release/DhizukuF-Hub-${{ github.ref_name }}.apk
+          mv app/build/outputs/bundle/release/app-release.aab app/build/outputs/bundle/release/DhizukuF-${{ github.ref_name }}.aab
+
+      - name: Build APKS (signed APK set)
+        # Every variant bundletool makes for the bundle (Android 6.0+, plus the variants for 10 and 12L),
+        # signed with the key of the APK. Needs only Java and the pinned bundletool.
+        run: |
+          sh scripts/build-apks.sh \
+            app/build/outputs/bundle/release/DhizukuF-${{ github.ref_name }}.aab \
+            app/build/outputs/bundle/release/DhizukuF-${{ github.ref_name }}.apks
 
       - name: Extract the release notes of this version
         # RELEASE_NOTES.md keeps the history; the release page gets only the newest section.
@@ -77,6 +86,8 @@ jobs:
           files: |
             app/build/outputs/apk/release/DhizukuF-${{ github.ref_name }}.apk
             hub/build/outputs/apk/release/DhizukuF-Hub-${{ github.ref_name }}.apk
+            app/build/outputs/bundle/release/DhizukuF-${{ github.ref_name }}.apks
+            app/build/outputs/bundle/release/DhizukuF-${{ github.ref_name }}.aab
           generate_release_notes: false
           prerelease: ${{ contains(github.ref_name, '-') }}
           body_path: release_body.md

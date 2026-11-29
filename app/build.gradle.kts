@@ -42,7 +42,7 @@ android {
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
-        minSdk = 24
+        minSdk = 23
         targetSdk = compileSdk
         ndkVersion = "29.0.14206865"
 
@@ -88,6 +88,16 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
+        // Android 6 (API 23) has no java.time, no java.util.function and no Java 8 collection methods.
+        isCoreLibraryDesugaringEnabled = true
+    }
+
+    bundle {
+        // The .apks set is sideloaded: bundletool installs only the languages of the device at that moment, so a
+        // later change of the system language would show English. All languages stay in the base split.
+        language {
+            enableSplit = false
+        }
     }
 
     buildFeatures {
@@ -141,6 +151,7 @@ androidComponents {
 
 dependencies {
     compileOnly(project(":hidden-api"))
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
 
     implementation(libs.androidx.core)
     implementation(libs.androidx.lifecycle)

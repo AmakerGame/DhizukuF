@@ -2,6 +2,7 @@ package com.EdS.DhizukuF.data.common.util
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.Build
 import android.util.Log
 
 /**
@@ -14,6 +15,9 @@ import android.util.Log
  */
 fun Context.devicePrefs(name: String): SharedPreferences {
     val app = applicationContext ?: this
+    // Device protected storage (Direct Boot) exists since Android 7 (API 24). Below it nothing is ever locked,
+    // so the ordinary preferences are already readable at boot.
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return app.getSharedPreferences(name, Context.MODE_PRIVATE)
     val protectedContext = if (app.isDeviceProtectedStorage) app else app.createDeviceProtectedStorageContext()
     if (protectedContext !== app) {
         try {

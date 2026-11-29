@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">סמל בסגנון Material מאת BinTianqi (דיון Dhizuku מס׳ 318). זמין בכל גרסאות Android שהאפליקציה תומכת בהן.</string>
     <string name="owner_data_warning_title">נתונים עלולים להימחק</string>
     <string name="owner_data_warning_dsp">הפעלה דרך Shizuku מדלגת על בדיקת Android של משתמשים ופרופילים אחרים ש-ADB מבצע. מכשיר עם Device Owner לא יכול להכיל Private Space: Android מוחק אותו יחד עם כל הנתונים שבו, ואי אפשר לבטל זאת. גם פרופילי עבודה ומשתמשים אחרים עלולים להיפגע. גבו או העבירו את הנתונים קודם, או השתמשו ב-ADB שמסרב להמשיך כשיש משתמשים נוספים.</string>
-    <string name="owner_data_warning_profiles">פרופילים שנמצאו במכשיר (Private Space נספר גם הוא): %1$d.</string>
+    <string name="owner_data_warning_profiles">משתמשים ופרופילים נוספים שנמצאו במכשיר (Private Space נספר גם הוא): %1$d.</string>
     <string name="owner_data_warning_continue">הבנתי, המשך</string>
     <string name="error_set_administrator">הגדרת המנהל נכשלה. בדקו את תצורת המערכת.</string>
     <string name="secret_code_open">פתיחה בקוד סודי</string>

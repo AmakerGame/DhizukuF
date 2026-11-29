@@ -293,11 +293,11 @@ private fun ConfirmBar(
         var profileOwnerWarningShow by remember { mutableStateOf(false) }
         // Device Owner through Shizuku skips Android's "no other users" check (see the dialog below).
         var dataLossWarningShow by remember { mutableStateOf(false) }
-        val appContext = LocalContext.current
-        val extraProfiles = if (dataLossWarningShow) {
-            val um = appContext.getSystemService(android.content.Context.USER_SERVICE) as? android.os.UserManager
-            runCatching { (um?.userProfiles?.size ?: 1) - 1 }.getOrDefault(0)
-        } else 0
+        // Other users and profiles on the device, asked from the system when the warning opens.
+        var extraProfiles by remember { mutableStateOf(0) }
+        LaunchedEffect(dataLossWarningShow) {
+            if (dataLossWarningShow) extraProfiles = viewModel.countOtherUsers()
+        }
 
         Row(
             modifier = Modifier

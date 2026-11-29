@@ -113,7 +113,21 @@ class DishCommands(
         fail(e)
     }
 
+    /** Commands that use a DevicePolicyManager method added after Android 6; below that level they are unsupported. */
+    private val MIN_API = mapOf(
+        "reboot" to Build.VERSION_CODES.N,
+        "suspend" to Build.VERSION_CODES.N,
+        "unsuspend" to Build.VERSION_CODES.N,
+        "is-suspended" to Build.VERSION_CODES.N,
+        "bugreport" to Build.VERSION_CODES.N,
+        "owner-info" to Build.VERSION_CODES.N,
+        "org-name" to Build.VERSION_CODES.N,
+        "vpn" to Build.VERSION_CODES.N,
+        "backup" to Build.VERSION_CODES.O,
+    )
+
     private fun dispatch(cmd: String, a: List<String>, raw: String): Result {
+        MIN_API[cmd]?.let { if (Build.VERSION.SDK_INT < it) return unsupported() }
         // Commands that change device-wide state work only for the Device Owner. Reading a value
         // (status / get) is still tried in Profile Owner mode.
         val readOnly = a.firstOrNull() in setOf("status", "get")
@@ -574,11 +588,13 @@ class DishCommands(
 
             "has" -> {
                 need(a, 2, usage)
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return unsupported()
                 val on = dpm.getUserRestrictions(admin).getBoolean(a[1])
                 Result(out = "restriction ${a[1]}: ${if (on) "active" else "not active"}\n")
             }
 
             "list" -> {
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return unsupported()
                 val bundle = dpm.getUserRestrictions(admin)
                 val keys = bundle.keySet().filter { bundle.getBoolean(it) }.sorted()
                 if (keys.isEmpty()) Result(out = "No restrictions are active.\n")
@@ -985,6 +1001,7 @@ class DishCommands(
         need(a, 1, usage)
         return when (a[0]) {
             "status" -> {
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return unsupported()
                 val p = dpm.getLockTaskPackages(admin)
                 Result(out = "lock task packages: " + (if (p.isEmpty()) "(none)" else p.joinToString(", ")) + "\n")
             }

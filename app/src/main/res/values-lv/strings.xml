@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">Material stila ikona no BinTianqi (Dhizuku diskusija Nr. 318). Pieejama visās Android versijās, ko lietotne atbalsta.</string>
     <string name="owner_data_warning_title">Dati var tikt dzēsti</string>
     <string name="owner_data_warning_dsp">Aktivizēšana, izmantojot Shizuku, izlaiž Android pārbaudi citiem lietotājiem un profiliem, ko veic ADB. Ierīcē ar Device Owner nevar būt Private Space: Android to izdzēš kopā ar VISIEM tajā esošajiem datiem, un to nevar atsaukt. Var tikt ietekmēti arī darba profili un citi lietotāji. Vispirms izveidojiet datu rezerves kopiju vai pārvietojiet datus, vai izmantojiet ADB, kas atsakās turpināt, ja ir citi lietotāji.</string>
-    <string name="owner_data_warning_profiles">Šajā ierīcē atrastie profili (Private Space arī tiek skaitīts): %1$d.</string>
+    <string name="owner_data_warning_profiles">Šajā ierīcē atrastie citi lietotāji un profili (Private Space arī tiek skaitīts): %1$d.</string>
     <string name="owner_data_warning_continue">Saprotu, turpināt</string>
     <string name="error_set_administrator">Neizdevās iestatīt administratoru. Pārbaudiet sistēmas konfigurāciju.</string>
     <string name="secret_code_open">Atvērt ar slepeno kodu</string>

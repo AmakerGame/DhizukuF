@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">Icona in stile Material di BinTianqi (discussione Dhizuku n. 318). Disponibile su tutte le versioni di Android supportate dall\'app.</string>
     <string name="owner_data_warning_title">I dati possono essere eliminati</string>
     <string name="owner_data_warning_dsp">L\'attivazione tramite Shizuku salta il controllo di altri utenti e profili che fa ADB. Un dispositivo con Device Owner non può avere un Private Space: Android lo elimina insieme a TUTTI i dati al suo interno e non è reversibile. Anche i profili di lavoro e gli altri utenti possono essere interessati. Prima esegui il backup o sposta i tuoi dati, oppure usa ADB, che rifiuta di continuare se esistono altri utenti.</string>
-    <string name="owner_data_warning_profiles">Profili trovati su questo dispositivo (conta anche un Private Space): %1$d.</string>
+    <string name="owner_data_warning_profiles">Altri utenti e profili trovati su questo dispositivo (conta anche un Private Space): %1$d.</string>
     <string name="owner_data_warning_continue">Ho capito, continua</string>
     <string name="error_set_administrator">Impossibile impostare l\'amministratore. Controlla la configurazione del sistema.</string>
     <string name="secret_code_open">Apri con un codice segreto</string>

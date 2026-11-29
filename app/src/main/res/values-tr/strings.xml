@@ -279,7 +279,7 @@
     <string name="icon_material3_desc">BinTianqi\'nin Material tarzı simgesi (Dhizuku tartışması #318). Uygulamanın desteklediği tüm Android sürümlerinde kullanılabilir.</string>
     <string name="owner_data_warning_title">Veriler silinebilir</string>
     <string name="owner_data_warning_dsp">Shizuku ile etkinleştirme, ADB\'nin yaptığı diğer kullanıcı ve profil denetimini atlar. Device Owner olan bir cihazda Private Space bulunamaz: Android onu içindeki TÜM verilerle birlikte siler ve bu geri alınamaz. İş profilleri ve diğer kullanıcılar da etkilenebilir. Önce verilerinizi yedekleyin veya taşıyın ya da başka kullanıcı varsa devam etmeyi reddeden ADB\'yi kullanın.</string>
-    <string name="owner_data_warning_profiles">Bu cihazda bulunan profiller (Private Space de sayılır): %1$d.</string>
+    <string name="owner_data_warning_profiles">Bu cihazda bulunan diğer kullanıcılar ve profiller (Private Space de sayılır): %1$d.</string>
     <string name="owner_data_warning_continue">Anlıyorum, devam et</string>
     <string name="error_set_administrator">Yönetici ayarlanamadı. Lütfen sistem yapılandırmasını kontrol edin.</string>
     <string name="secret_code_open">Gizli kodla aç</string>

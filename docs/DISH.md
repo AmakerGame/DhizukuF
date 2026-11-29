@@ -98,12 +98,14 @@ dish --version            # client version, no connection
 
 ## Compatibility
 
-DhizukuF needs Android 7.0 (API 24) or newer. A command that the running Android version does not have answers
+DhizukuF needs Android 6.0 (API 23) or newer. A command that the running Android version does not have answers
 `NOT DONE: Not supported on this Android version` instead of failing.
 
 | Android | What it adds for dish |
 |-|-|
-| 7.0+ | everything not listed below |
+| 6.0+ | everything not listed below |
+| 7.0+ | `reboot`, `suspend`, `unsuspend`, `is-suspended`, `bugreport`, `owner-info`, `org-name`, `vpn`, `restriction has` / `list` |
+| 8.0+ | `backup`, `lock-task status` |
 | 9+ | `timezone`, `install-existing`, `clear-data` |
 | 10+ | `private-dns` |
 | 11+ | `auto-time`, `auto-timezone` |
@@ -118,7 +120,7 @@ Notes for the `dish` launcher:
 - It works with `/system/bin/app_process`, and falls back to the 64-bit or 32-bit variant on images that only
   ship one.
 - The client reaches DhizukuF with a broadcast sent through the hidden `IActivityManager` API. The call is matched by
-  name and parameter types, which covers Android 7 to current releases; if a future release changes it, dish prints
+  name and parameter types, which covers Android 6 to current releases; if a future release changes it, dish prints
   `cannot send the request to DhizukuF` with the reason, and an app update will be needed.
 - In **Profile Owner** mode the approval window can be refused by Android when it is opened from the background
   (Device Owners are exempt). dish then says so and keeps the request in *App management*: switch the terminal

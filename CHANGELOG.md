@@ -15,7 +15,32 @@ The newest changes are at the top.
   app first. Devices without `FEATURE_TELEPHONY` cannot turn hiding on (no way to dial the code). Customization (name / icon) is saved while hidden and applied when the app is shown again; on
   start `AppearanceManager.restore` keeps the entries off instead of bringing one back.
 
+### New (build)
+- **minSdk 23 (Android 6.0)**: `minSdk` 24 -> 23 in `app` and `hub`; `tools:overrideLibrary` for `androidx.navigation*`
+  and `rikka.shizuku.api` is back (same list as upstream Dhizuku); core library desugaring (`desugar_jdk_libs` 2.1.5) is
+  back for the Java 8 classes the code and the dish engine use (`ConcurrentHashMap.newKeySet`, `Map` default methods).
+  Found with a diff of the public SDK of API 23 and API 34 against every call in `app/src` (see below).
+- **`.apks` + `.aab`**: `scripts/build-apks.sh` builds a signed APK set from the bundle with bundletool 1.18.3 (pinned
+  by SHA-256, passwords through files, same key choice as Gradle) and checks that `toc.pb` and the base APK are in it.
+  `release.yml` attaches `.apks` and `.aab` to the release, `build.yml` uploads them with every build.
+  `bundle { language { enableSplit = false } }` keeps all languages in the base split (sideloaded sets only install
+  the device language otherwise).
+
 ### Fixed
+- **Android 6 crashes**: `Context.devicePrefs` (settings, dish registry) and `LogManager.store()` used
+  `isDeviceProtectedStorage` / `createDeviceProtectedStorageContext` / `moveSharedPreferencesFrom` (API 24) unguarded:
+  `NoSuchMethodError` at the first settings read. API 23 uses the normal storage (nothing is locked there).
+- **`AppRepoImpl.clearDelegatedScopes`** lost the `SDK_INT < O` check of the original (`setDelegatedScopes` is API 26);
+  the `NoSuchMethodError` was swallowed by `runCatching` but the call was made on 24-25 as well.
+- **dish**: `reboot`, `suspend`, `unsuspend`, `is-suspended`, `bugreport`, `owner-info`, `org-name`, `vpn` (API 24),
+  `backup`, `lock-task status` (API 26), `restriction has|list` (API 24) now answer *Not supported on this Android
+  version* below their level, instead of failing with a reflection error (`MIN_API` in `DishCommands`).
+- **Home**: *Remove Profile Owner* uses the hidden method by reflection on Android 6 (public since API 24).
+- **Permission icon**: `ic_original_foreground` lived only in `drawable-v24`; moved to `drawable`.
+- **Data-loss warning**: the number of other users came from `UserManager.userProfiles`, which lists only the
+  profiles of the current user. `UserService.getActiveUserCount()` now asks `IUserManager` through Shizuku
+  (excluding partial, dying and pre-created users, like Android's own count) and falls back to the old count.
+  Label translated again in all languages ("Other users and profiles found ...").
 - **`DaemonReceiver`**: it had no action filter, and `DhizukuDAReceiver` forwards every device-admin broadcast
   to it, so each lock-task / password-failed event started a full `DhizukuState.sync`. Only boot,
   device-admin and owner-changed broadcasts sync now. The receiver is exported again for the dial code.
@@ -26,11 +51,16 @@ The newest changes are at the top.
 - **Translations**: 11 untranslated keys (service notification, licenses card, Material 3 icon description,
   data-loss warning, `error_set_administrator`) and the *Security* title are translated in all languages;
   all new texts are translated in every language except Manchu (`mnc`).
+- **TERMS.md**: lockout-risk and user-removal sections (upstream 2.13.1); `.gitignore` ignores
+  `gradle/gradle-daemon-jvm.properties`.
 - **Issue forms**: stale version hint `1.5.0 (8)` replaced by `2.1.0 (17)`; the "latest release" checkboxes
   name v2.1.0.
 
 ### Updated
-- AGP 9.4.1 -> 9.5.2, Compose 1.11.4 -> 1.12.1, KSP 2.3.12 -> 2.3.14, AndroidHiddenApiBypass 6.1 -> 6.2,
+- **Dhizuku-SERVER_API 0.2.0 -> 0.3.0** (what upstream Dhizuku 2.13.1 changed): user service start-up on Android 8.x and
+  a reported reason when a user service fails to start. No code change was needed, `MyDhizukuService` still
+  matches the library.
+- AGP 9.4.1 -> 9.5.3, Compose 1.11.4 -> 1.12.1, KSP 2.3.12 -> 2.3.14, AndroidHiddenApiBypass 6.1 -> 6.2,
   Gradle 9.8.1 -> 9.9.2 (the set used by upstream Dhizuku 2.13.0).
 - QR provisioning code and documentation now for v2.1.0 (`docs/images/provisioning-qr-v2.0.0.png` keeps the
   previous code).
