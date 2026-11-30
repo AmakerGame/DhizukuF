@@ -115,6 +115,11 @@ class MainActivity : FragmentActivity(), KoinComponent {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_STARTED, started)
+    }
+
     override fun onStop() {
         super.onStop()
         if (!isChangingConfigurations) EntryLock.onLeft()
@@ -123,6 +128,9 @@ class MainActivity : FragmentActivity(), KoinComponent {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // A recreation (rotation, theme or language change) must not ask for the notification permission and
+        // the battery exemption again.
+        started = savedInstanceState?.getBoolean(STATE_STARTED, false) == true
         locked = entryAuthNeeded()
         setContent {
             DhizukuTheme {
@@ -143,6 +151,10 @@ class MainActivity : FragmentActivity(), KoinComponent {
             RequestPermission()
         ) { _: Boolean -> }
         if (locked) unlock() else startUp()
+    }
+
+    private companion object {
+        const val STATE_STARTED = "started"
     }
 
     @Composable

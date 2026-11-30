@@ -17,6 +17,10 @@
   (`scripts/build-apks.sh`), next to the AAB it comes from. Every language stays in the base split. The CI build makes
   the same files on every push.
 
+- **The journal speaks your language** (Settings > Logs): the messages and results on the log cards and in the
+  details window are shown in the language of the app (English and Ukrainian for now; other languages show English).
+  The saved log file and the exported text stay in English, so reports are the same for everyone.
+
 ### Fixed
 
 - **Android 6.0 crashes removed**: the settings, the logs and the dish registry used Direct Boot storage
@@ -42,6 +46,26 @@
 - **Terms** ([docs/TERMS.md](docs/TERMS.md)): new sections on the lockout risk of the screen-lock protection and
   on the removal of other users when a device policy controller is set (as in upstream 2.13.1).
 - **Issue forms**: the version hint is `2.1.0 (17)` and the forms point to the current release.
+- **Hub: every client got the service of the first one.** The library keeps one service per calling uid and pid, and
+  every call through the Compatibility Hub comes from the hub. So the second app got the first app's service: its
+  callbacks and version, and when the first app stopped, the remote processes of all the others were stopped too. The
+  Hub now sends the real uid and pid of the client, and DhizukuF accepts them only from a hub signed with its own key.
+  The journal shows the real app for *connected* / *disconnected*. **Update the Hub too** (the card in Settings does it).
+- **Security: the confirmation could be skipped.** If the device had a screen lock but the system could not show the
+  prompt at that moment, an approval in the permission dialog and a confirmed change in Settings went through without
+  any check. They are now refused and the message *confirmation is not available* is shown.
+- **Activation page: endless spinner.** An error while the list of device admins was read left the spinner on
+  forever. The list is now empty in that case.
+- **Deactivation failed silently.** A refusal of the system was only printed to the system log and the dialog closed as
+  if all was done. The error is now shown and saved in the journal.
+- **Repeated permission prompts.** The notification permission and the battery exemption were asked again every time
+  the screen was recreated (rotation, theme or language change).
+- **Shizuku: removing a user** is checked like all the other Shizuku calls, so without Shizuku you get the normal
+  message instead of a raw Binder error.
+- **Texts**: the word `PLACEHOLDER` at the start of the *dish label* description (English), a corrupted *Retry*
+  (Latvian), and an old copy of the dish *not an owner* message that hid the Administrator mode in every language.
+  Ukrainian: one word for an app everywhere, *Off* is now *Вимкнено*, changelogs for v2.0.0 and v2.1.0 added.
+- **Build**: the keystore file is closed after it is read.
 
 ### Updated
 

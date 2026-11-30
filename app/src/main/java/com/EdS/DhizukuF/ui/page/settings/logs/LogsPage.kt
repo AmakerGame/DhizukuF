@@ -203,6 +203,7 @@ private fun levelColor(level: LogLevel): Color = when (level) {
 
 @Composable
 private fun EntryCard(entry: LogEntry, timeText: String, onClick: () -> Unit) {
+    val context = LocalContext.current
     ElevatedCard(
         onClick = onClick,
         modifier = Modifier
@@ -229,9 +230,9 @@ private fun EntryCard(entry: LogEntry, timeText: String, onClick: () -> Unit) {
             }
             if (entry.appLabel != null) Line(stringResource(R.string.log_field_app), entry.appLabel)
             if (entry.packageName != null) Line(stringResource(R.string.log_field_package), entry.packageName)
-            if (entry.message != null) Line(null, entry.message)
+            if (entry.message != null) Line(null, context.localizedLog(entry.message))
             if (entry.command != null) Line(stringResource(R.string.log_field_command), entry.command)
-            if (entry.result != null) Line(stringResource(R.string.log_field_result), entry.result)
+            if (entry.result != null) Line(stringResource(R.string.log_field_result), context.localizedLog(entry.result))
             if (entry.error != null) Line(stringResource(R.string.log_field_error), entry.error.lineSequence().first())
         }
     }
@@ -260,15 +261,15 @@ private fun DetailsDialog(entry: LogEntry, onDismiss: () -> Unit) {
             ) {
                 // only what is known: an unknown field is not shown at all
                 Field(R.string.log_field_time, LogCodec.timestamp(entry.time))
-                Field(R.string.log_field_event, entry.event.english)
+                Field(R.string.log_field_event, stringResource(entry.event.titleRes()))
                 Field(R.string.log_field_level, stringResource(entry.level.entryLabelRes()))
                 Field(R.string.log_field_category, stringResource(entry.category.labelRes()))
                 entry.appLabel?.let { Field(R.string.log_field_app, it) }
                 entry.packageName?.let { Field(R.string.log_field_package, it) }
                 if (entry.uid >= 0) Field(R.string.log_field_uid, entry.uid.toString())
-                entry.message?.let { Field(R.string.log_field_message, it) }
+                entry.message?.let { Field(R.string.log_field_message, context.localizedLog(it)) }
                 entry.command?.let { Field(R.string.log_field_command, it, mono = true) }
-                entry.result?.let { Field(R.string.log_field_result, it, mono = true) }
+                entry.result?.let { Field(R.string.log_field_result, context.localizedLog(it), mono = true) }
                 entry.error?.let { Field(R.string.log_field_error, it, mono = true) }
                 entry.details?.let { Field(R.string.log_field_details, it, mono = true) }
             }

@@ -29,6 +29,12 @@ object DeviceAuth {
         BiometricManager.from(context).canAuthenticate(AUTHENTICATORS) == BiometricManager.BIOMETRIC_SUCCESS
 
     /**
+     * True when the device HAS a screen lock but the system cannot show the prompt right now (no biometric hardware
+     * answer, a broken lock service). A check that was asked for must then be refused, never skipped.
+     */
+    fun lockedButUnavailable(context: Context): Boolean = hasScreenLock(context) && !canAuthenticate(context)
+
+    /**
      * Shows the system prompt. [onResult] gets true only when the user passed it; cancelling, an error and
      * too many wrong tries all give false.
      */

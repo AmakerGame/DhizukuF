@@ -1005,7 +1005,14 @@ private fun LazyItemScope.DeactivateWidget() {
                     manager.clearDeviceOwnerApp(context.packageName)
                 }
             } catch (e: Throwable) {
-                e.printStackTrace()
+                // Do not fail silently: the user must know that DhizukuF is still activated.
+                val cause = (e as? java.lang.reflect.InvocationTargetException)?.targetException ?: e
+                Log.w("Deactivate", "cannot deactivate", cause)
+                com.EdS.DhizukuF.logging.LogManager.error("Deactivate failed", cause)
+                context.toast(
+                    context.getString(R.string.error_occurred, cause.message ?: cause.javaClass.simpleName),
+                    android.widget.Toast.LENGTH_LONG
+                )
             }
             state = false
             DhizukuState.sync(context)

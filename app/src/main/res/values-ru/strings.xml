@@ -249,28 +249,6 @@
     <string name="customization_apply_failed">Система не переключила запись в лаунчере. Попробуйте ещё раз или перезапустите лаунчер или устройство.</string>
 
     <!-- filled missing keys (1.5.3); logs UI localized where available -->
-    <string name="app_name" translatable="false">DhizukuF</string>
-    <string name="app_name_original" translatable="false">Dhizuku</string>
-    <string name="dish_disabled" translatable="false">disabled</string>
-    <string name="dish_enabled" translatable="false">enabled</string>
-    <string name="dish_err_bad_args" translatable="false">The arguments do not match any variant of %1$s</string>
-    <string name="dish_err_blocked" translatable="false">Access check failed: this app is blocked in DhizukuF > App management.</string>
-    <string name="dish_err_denied" translatable="false">Access check failed: access was refused or the request timed out.</string>
-    <string name="dish_err_disabled" translatable="false">Access check failed: dish is turned off in DhizukuF. Turn on Enable dish in the DhizukuF settings.</string>
-    <string name="dish_err_failed" translatable="false">NOT DONE: %1$s</string>
-    <string name="dish_err_method_denied" translatable="false">The method %1$s is blocked in dish</string>
-    <string name="dish_err_no_method" translatable="false">No such method: %1$s</string>
-    <string name="dish_err_not_owner" translatable="false">Access check failed: DhizukuF is not the Device Owner or Profile Owner. Activate DhizukuF first.</string>
-    <string name="dish_err_unknown_caller" translatable="false">Access check failed: the calling app could not be identified.</string>
-    <string name="dish_err_unknown_command" translatable="false">Unknown command: %1$s. Type help.</string>
-    <string name="dish_err_unsupported" translatable="false">Not supported on this Android version</string>
-    <string name="dish_err_usage" translatable="false">Usage: %1$s</string>
-    <string name="dish_err_whitelist" translatable="false">Access check failed: whitelist mode is on. Enable this app in DhizukuF > App management, then run dish again.</string>
-    <string name="dish_need_permission" translatable="false">Access required: approve %1$s in the DhizukuF window, or enable it in DhizukuF > App management. Waiting for your answer...</string>
-    <string name="dish_no" translatable="false">no</string>
-    <string name="dish_yes" translatable="false">yes</string>
-    <string name="launcher_name_device_owner" translatable="false">Device Owner</string>
-    <string name="launcher_name_profile_owner" translatable="false">Profile Owner</string>
     <string name="administrator_title">Администратор</string>
     <string name="administrator_desc">Стандартный администратор устройства: небольшой набор системных прав, выдаваемых переключателем в настройках Android. Без владельца устройства, владельца профиля и root.</string>
     <string name="administrator_warning">ВНИМАНИЕ: это самый ограниченный режим. Он не может управлять другими приложениями и изменять большинство системных настроек, а право администратора всегда можно отключить в настройках Android. Используйте его только для немногих доступных функций: блокировка экрана, действия с устройством и мониторинг пароля.</string>

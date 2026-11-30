@@ -13,8 +13,8 @@
     <string name="home_status_owner_transferred">%1$s передано!!!</string>
     <string name="home_status_owner_denied">Очікування активації</string>
     <!-- Home - Application Management -->
-    <string name="home_app_management_title">Керування додатками</string>
-    <string name="home_app_management_dsp">Тут відображатимуться додатки, які запросили або оголосили Dhizuku.</string>
+    <string name="home_app_management_title">Керування застосунками</string>
+    <string name="home_app_management_dsp">Тут відображатимуться застосунки, які запросили або оголосили Dhizuku.</string>
     <string name="home_user_management_dsp">Керування користувачами та їхніми обліковими записами.</string>
     <!-- Home - Dhizuku -->
     <string name="home_dhizuku_title">Активація через DhizukuF</string>
@@ -49,7 +49,7 @@
     <string name="settings_desc">Налаштування поведінки DhizukuF</string>
     <string name="user_manager">Керування користувачами</string>
     <string name="user_name_default">Без назви</string>
-    <string name="delete_user_warning">Ви впевнені, що хочете видалити цей простір користувача?\nУсі додатки та дані в ньому буде втрачено!!!</string>
+    <string name="delete_user_warning">Ви впевнені, що хочете видалити цей простір користувача?\nУсі застосунки та дані в ньому буде втрачено!!!</string>
     <string name="delete_user_confirm">Так, я впевнений!</string>
     <string name="delete_user_cancel">Ні</string>
     <string name="remove">Видалити</string>
@@ -62,13 +62,13 @@
     <string name="action_unfreeze_all">Розморозити все</string>
     <string name="error_open_sync_settings">Не вдалося відкрити системні налаштування облікових записів</string>
     <string name="enable_dhizuku">Увімкнути DhizukuF</string>
-    <string name="enable_dhizuku_desc">Дозволити додаткам використовувати служби DhizukuF</string>
+    <string name="enable_dhizuku_desc">Дозволити застосункам використовувати служби DhizukuF</string>
     <string name="whitelist_mode">Режим білого списку</string>
-    <string name="whitelist_mode_desc">Дозволити використовувати DhizukuF лише попередньо схваленим додаткам</string>
-    <string name="block_app">Заблокувати додаток</string>
-    <string name="app_blocked_notice">Цей додаток заблоковано, він не має доступу до DhizukuF</string>
+    <string name="whitelist_mode_desc">Дозволити використовувати DhizukuF лише попередньо схваленим застосункам</string>
+    <string name="block_app">Заблокувати застосунок</string>
+    <string name="app_blocked_notice">Цей застосунок заблоковано, він не має доступу до DhizukuF</string>
     <string name="allow_dhizuku_access">Дозволити доступ до DhizukuF</string>
-    <string name="unblock_app">Розблокувати додаток</string>
+    <string name="unblock_app">Розблокувати застосунок</string>
     <string name="auto_deny_in_seconds">Автоматична відмова через %d с</string>
     <string name="denying_access">Відмова в доступі…</string>
     <string name="error_occurred">Сталася помилка: %1$s</string>
@@ -83,20 +83,20 @@
     <string name="home_dish_btn_export">Експортувати файли dish</string>
     <string name="dish_export_failed">Не вдалося експортувати файли dish</string>
     <string name="dish_export_done_title">Файли dish експортовано</string>
-    <string name="dish_export_done_dsp">Скопіюйте обидва файли в папку, звідки ваш термінал може запускати скрипти, і запустіть dish:\n\nTermux (один раз виконайте termux-setup-storage):\ncp /sdcard/ШЛЯХ_ДО_ПАПКИ/dish* $PREFIX/bin/\nchmod +x $PREFIX/bin/dish\ndish help\n\nadb (з комп\'ютера):\nadb push dish dish_dhizukuf.dex /data/local/tmp/\nadb shell sh /data/local/tmp/dish help\n\nБудь-який інший термінал: sh /шлях/до/dish help\n\nТримайте обидва файли разом. Під час першого запуску DhizukuF попросить підтвердити доступ, як і для будь-якого іншого додатка. Більшість команд потребують, щоб DhizukuF був власником пристрою (підтримка власника профілю обмежена).</string>
+    <string name="dish_export_done_dsp">Скопіюйте обидва файли в папку, звідки ваш термінал може запускати скрипти, і запустіть dish:\n\nTermux (один раз виконайте termux-setup-storage):\ncp /sdcard/ШЛЯХ_ДО_ПАПКИ/dish* $PREFIX/bin/\nchmod +x $PREFIX/bin/dish\ndish help\n\nadb (з комп\'ютера):\nadb push dish dish_dhizukuf.dex /data/local/tmp/\nadb shell sh /data/local/tmp/dish help\n\nБудь-який інший термінал: sh /шлях/до/dish help\n\nТримайте обидва файли разом. Під час першого запуску DhizukuF попросить підтвердити доступ, як і для будь-якого іншого застосунку. Більшість команд потребують, щоб DhizukuF був власником пристрою (підтримка власника профілю обмежена).</string>
     <string name="block">Заблокувати</string>
     <string name="advanced_confirmation">Розширене вікно підтвердження</string>
-    <string name="advanced_confirmation_desc">Додає до вікна підтвердження кнопку «Заблокувати», щоб одразу заблокувати додаток</string>
+    <string name="advanced_confirmation_desc">Додає до вікна підтвердження кнопку «Заблокувати», щоб одразу заблокувати застосунок</string>
     <string name="show_dish_label">Показувати dish</string>
-    <string name="show_dish_label_desc">Позначає термінали, які використовують dish, наприклад Termux (dish), у вікні підтвердження та в «Керуванні додатками». Якщо вимкнено, показується лише Termux</string>
+    <string name="show_dish_label_desc">Позначає термінали, які використовують dish, наприклад Termux (dish), у вікні підтвердження та в «Керуванні застосунками». Якщо вимкнено, показується лише Termux</string>
     <string name="enable_dish">Увімкнути dish</string>
     <string name="enable_dish_desc">Дозволити терміналам користуватися консоллю Device Owner (dish)</string>
     <string name="home_dish_need_owner">DhizukuF ще не активовано (ні як власник пристрою, ні профілю, ні адміністратора), тому dish відхилятиме команди. Спершу активуйте DhizukuF. Файли dish можна експортувати вже зараз.</string>
     <string name="home_dish_profile_owner_note">Режим власника профілю: dish працює, але команди, що потребують повного власника пристрою (reboot, adb, timezone, private DNS та інші), недоступні.</string>
     <string name="home_dish_help_title">Як користуватися dish</string>
-    <string name="home_dish_help_text">dish — це не термінал усередині додатка, а інструмент командного рядка: експортуйте файли, а потім запустіть dish у програмі-терміналі, найкраще в Termux.\n\n1. Натисніть «Експортувати файли dish» і виберіть папку.\n2. У Termux один раз виконайте termux-setup-storage, скопіюйте dish і dish_dhizukuf.dex у $PREFIX/bin та виконайте chmod +x $PREFIX/bin/dish.\n3. Введіть dish, щоб відкрити консоль, або dish help, щоб побачити команди.\n\nПід час першого запуску DhizukuF попросить підтвердити доступ.</string>
+    <string name="home_dish_help_text">dish — це не термінал усередині застосунку, а інструмент командного рядка: експортуйте файли, а потім запустіть dish у програмі-терміналі, найкраще в Termux.\n\n1. Натисніть «Експортувати файли dish» і виберіть папку.\n2. У Termux один раз виконайте termux-setup-storage, скопіюйте dish і dish_dhizukuf.dex у $PREFIX/bin та виконайте chmod +x $PREFIX/bin/dish.\n3. Введіть dish, щоб відкрити консоль, або dish help, щоб побачити команди.\n\nПід час першого запуску DhizukuF попросить підтвердити доступ.</string>
     <string name="enable_dangerous">Увімкнути небезпечні команди</string>
-    <string name="enable_dangerous_desc">Дозволяє ризиковані дії для dish і Dhizuku API: перезавантаження, очищення даних додатків, запис налаштувань, зміну дозволів, прямі виклики API тощо. За замовчуванням вимкнено.</string>
+    <string name="enable_dangerous_desc">Дозволяє ризиковані дії для dish і Dhizuku API: перезавантаження, очищення даних застосунків, запис налаштувань, зміну дозволів, прямі виклики API тощо. За замовчуванням вимкнено.</string>
     <string name="hub_title">Хаб сумісності Dhizuku</string>
     <string name="hub_desc">Дозволяє застосункам, написаним для оригінального Dhizuku, працювати з DhizukuF. Встановлює маленький прихований плагін (com.rosan.dhizuku), підписаний тим самим ключем і тієї самої версії, що й DhizukuF. Після встановлення DhizukuF може закритися, відкрийте його знову.</string>
     <string name="hub_install">Встановити</string>
@@ -116,7 +116,7 @@
     <string name="security_desc">Білий список, небезпечні команди та підтвердження доступу застосунків екраном блокування, відбитком або обличчям</string>
     <string name="security_auth_title">Вимагати автентифікацію пристрою</string>
     <string name="security_auth_desc">Запитувати блокування екрана (PIN, графічний ключ, пароль), відбиток пальця або обличчя. За замовчуванням вимкнено.</string>
-    <string name="auth_mode_off">Вимкнути</string>
+    <string name="auth_mode_off">Вимкнено</string>
     <string name="auth_mode_off_desc">Без додаткової перевірки</string>
     <string name="auth_mode_confirm">Лише під час підтвердження</string>
     <string name="auth_mode_confirm_desc">Дозвіл застосунку користуватися Dhizuku API (у діалозі дозволу та в «Керуванні застосунками») потребує блокування екрана, відбитка або обличчя. Відмова і блокування пароля не вимагають</string>
@@ -257,28 +257,6 @@
     <string name="customization_apply_failed">Система не перемкнула запис у лаунчері. Спробуйте ще раз або перезапустіть лаунчер чи пристрій.</string>
 
     <!-- filled missing keys (1.5.3); logs UI localized where available -->
-    <string name="app_name" translatable="false">DhizukuF</string>
-    <string name="app_name_original" translatable="false">Dhizuku</string>
-    <string name="dish_disabled" translatable="false">disabled</string>
-    <string name="dish_enabled" translatable="false">enabled</string>
-    <string name="dish_err_bad_args" translatable="false">The arguments do not match any variant of %1$s</string>
-    <string name="dish_err_blocked" translatable="false">Access check failed: this app is blocked in DhizukuF > App management.</string>
-    <string name="dish_err_denied" translatable="false">Access check failed: access was refused or the request timed out.</string>
-    <string name="dish_err_disabled" translatable="false">Access check failed: dish is turned off in DhizukuF. Turn on Enable dish in the DhizukuF settings.</string>
-    <string name="dish_err_failed" translatable="false">NOT DONE: %1$s</string>
-    <string name="dish_err_method_denied" translatable="false">The method %1$s is blocked in dish</string>
-    <string name="dish_err_no_method" translatable="false">No such method: %1$s</string>
-    <string name="dish_err_not_owner" translatable="false">Access check failed: DhizukuF is not the Device Owner or Profile Owner. Activate DhizukuF first.</string>
-    <string name="dish_err_unknown_caller" translatable="false">Access check failed: the calling app could not be identified.</string>
-    <string name="dish_err_unknown_command" translatable="false">Unknown command: %1$s. Type help.</string>
-    <string name="dish_err_unsupported" translatable="false">Not supported on this Android version</string>
-    <string name="dish_err_usage" translatable="false">Usage: %1$s</string>
-    <string name="dish_err_whitelist" translatable="false">Access check failed: whitelist mode is on. Enable this app in DhizukuF > App management, then run dish again.</string>
-    <string name="dish_need_permission" translatable="false">Access required: approve %1$s in the DhizukuF window, or enable it in DhizukuF > App management. Waiting for your answer...</string>
-    <string name="dish_no" translatable="false">no</string>
-    <string name="dish_yes" translatable="false">yes</string>
-    <string name="launcher_name_device_owner" translatable="false">Device Owner</string>
-    <string name="launcher_name_profile_owner" translatable="false">Profile Owner</string>
 
     <string name="daemon_notification">Сповіщення служби</string>
     <string name="daemon_notification_desc">Запускає фонову службу, яка тримає DhizukuF готовим, і показує її постійне сповіщення статусу. Дотик відкриває DhizukuF. Якщо вимкнено, службу взагалі не запускають — без сповіщення; Dhizuku API і dish все одно стартують на вимогу.</string>
@@ -303,4 +281,41 @@
     <string name="hide_app_confirm_text">Значок DhizukuF зникне з лаунчера. Щоб відкрити застосунок, наберіть *#*#3449858#*#* у застосунку «Телефон» (на пристрої без нього це неможливо) або торкніться сповіщення служби, якщо його ввімкнено. Вимкніть цей перемикач, щоб повернути значок.</string>
     <string name="hide_app_action">Приховати</string>
     <string name="hide_app_failed">Система не приховала значок, тож застосунок залишається видимим.</string>
+
+    <!-- Journal messages (the saved file keeps the English text; the screen translates it) -->
+    <string name="log_msg_needs_dangerous">Потрібно ввімкнути «Увімкнути небезпечні команди» в розділі «Безпека»</string>
+    <string name="log_msg_check_passed">Перевірку дозволу пройдено</string>
+    <string name="log_msg_service_created">Службу переднього плану створено</string>
+    <string name="log_msg_service_destroyed">Службу переднього плану зупинено</string>
+    <string name="log_msg_app_mgmt_changed">Змінено в «Керуванні застосунками»</string>
+    <string name="log_msg_app_mgmt_blocked">Заблоковано в «Керуванні застосунками»</string>
+    <string name="log_msg_app_mgmt_unblocked">Розблоковано в «Керуванні застосунками» (не дозволено)</string>
+    <string name="log_msg_dialog_decision">Рішення в діалозі дозволу</string>
+    <string name="log_msg_dish_asks">Термінал dish просить схвалення</string>
+    <string name="log_msg_perm_dialog">Діалог дозволу</string>
+    <string name="log_msg_dhizuku_off">Dhizuku вимкнено в налаштуваннях</string>
+    <string name="log_msg_not_approved">Застосунок не схвалено</string>
+    <string name="log_msg_blocked">Застосунок заблоковано</string>
+    <string name="log_msg_not_allowed">Застосунок не має дозволу</string>
+    <string name="log_msg_sig_unreadable">Не вдалося прочитати підпис застосунку</string>
+    <string name="log_msg_sig_changed">Застосунок оновлено з іншим підписом</string>
+    <string name="log_msg_refused">Система відхилила виклик</string>
+    <string name="log_msg_exception">Виняток</string>
+    <string name="log_msg_dish_waiting">Інший запит dish від цього застосунку вже очікує</string>
+    <string name="log_msg_dish_too_many">Забагато запитів dish очікує, спробуйте пізніше</string>
+    <string name="log_msg_wait_interrupted">Очікування схвалення перервано</string>
+    <string name="log_msg_dish_on">Доступ терміналу dish увімкнено</string>
+    <string name="log_msg_dish_off">Доступ терміналу dish вимкнено</string>
+    <string name="log_msg_api_on">Доступ до Dhizuku API увімкнено</string>
+    <string name="log_msg_api_off">Доступ до Dhizuku API вимкнено</string>
+    <string name="log_msg_owner_start">Статус власника під час запуску: %1$s</string>
+    <string name="log_msg_owner_change">%1$s → %2$s</string>
+    <string name="log_owner_device">Власник пристрою</string>
+    <string name="log_owner_profile">Власник профілю</string>
+    <string name="log_owner_admin">Адміністратор</string>
+    <string name="log_owner_none">не власник</string>
+    <string name="log_msg_exit_code">код завершення %1$d</string>
+    <string name="log_msg_dish_exit">dish, код завершення %1$d</string>
+    <string name="log_msg_internal_error">Внутрішня помилка (%1$s)</string>
+    <string name="log_msg_crash">Збій у потоці %1$s</string>
 </resources>

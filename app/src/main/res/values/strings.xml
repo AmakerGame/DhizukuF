@@ -110,7 +110,7 @@
     <string name="advanced_confirmation">Advanced confirmation window</string>
     <string name="advanced_confirmation_desc">Adds a Block button to the confirmation window, so an app can be blocked right away</string>
     <string name="show_dish_label">Show dish</string>
-    <string name="show_dish_label_desc">PLACEHOLDERMarks terminals that use dish, for example Termux (dish), in the confirmation window and in App management. When off, only Termux is shown</string>
+    <string name="show_dish_label_desc">Marks terminals that use dish, for example Termux (dish), in the confirmation window and in App management. When off, only Termux is shown</string>
     <string name="enable_dish">Enable dish</string>
     <string name="enable_dish_desc">Allow terminals to use the Device Owner console (dish)</string>
     <string name="home_dish_need_owner">DhizukuF is not activated (Device Owner, Profile Owner or Administrator) yet, so dish will refuse commands. Activate DhizukuF first. You can still export the dish files.</string>
@@ -305,4 +305,41 @@
     <string name="hide_app_confirm_text">The DhizukuF icon will disappear from the launcher. To open the app, dial *#*#3449858#*#* in the phone app (not possible on a device without one) or tap the service notification if it is on. Turn this switch off to bring the icon back.</string>
     <string name="hide_app_action">Hide</string>
     <string name="hide_app_failed">The system did not hide the icon, so the app stays visible.</string>
+
+    <!-- Journal messages (the saved file keeps the English text; the screen translates it) -->
+    <string name="log_msg_needs_dangerous">Needs \"Enable dangerous commands\" in Security</string>
+    <string name="log_msg_check_passed">Permission check passed</string>
+    <string name="log_msg_service_created">Foreground service created</string>
+    <string name="log_msg_service_destroyed">Foreground service destroyed</string>
+    <string name="log_msg_app_mgmt_changed">Changed in App management</string>
+    <string name="log_msg_app_mgmt_blocked">Blocked in App management</string>
+    <string name="log_msg_app_mgmt_unblocked">Unblocked in App management (not allowed)</string>
+    <string name="log_msg_dialog_decision">Decision in the permission dialog</string>
+    <string name="log_msg_dish_asks">dish terminal asks for approval</string>
+    <string name="log_msg_perm_dialog">Permission dialog</string>
+    <string name="log_msg_dhizuku_off">Dhizuku is switched off in Settings</string>
+    <string name="log_msg_not_approved">The app is not approved</string>
+    <string name="log_msg_blocked">The app is blocked</string>
+    <string name="log_msg_not_allowed">The app is not allowed</string>
+    <string name="log_msg_sig_unreadable">The signature of the app cannot be read</string>
+    <string name="log_msg_sig_changed">The app was updated with another signature</string>
+    <string name="log_msg_refused">The system refused the call</string>
+    <string name="log_msg_exception">Exception</string>
+    <string name="log_msg_dish_waiting">Another dish request of this app is already waiting</string>
+    <string name="log_msg_dish_too_many">Too many dish requests are waiting, try again later</string>
+    <string name="log_msg_wait_interrupted">Waiting for the approval was interrupted</string>
+    <string name="log_msg_dish_on">dish terminal access switched on</string>
+    <string name="log_msg_dish_off">dish terminal access switched off</string>
+    <string name="log_msg_api_on">Dhizuku API access switched on</string>
+    <string name="log_msg_api_off">Dhizuku API access switched off</string>
+    <string name="log_msg_owner_start">Owner status at start: %1$s</string>
+    <string name="log_msg_owner_change">%1$s → %2$s</string>
+    <string name="log_owner_device">Device Owner</string>
+    <string name="log_owner_profile">Profile Owner</string>
+    <string name="log_owner_admin">Administrator</string>
+    <string name="log_owner_none">not an owner</string>
+    <string name="log_msg_exit_code">exit code %1$d</string>
+    <string name="log_msg_dish_exit">dish, exit code %1$d</string>
+    <string name="log_msg_internal_error">Internal error (%1$s)</string>
+    <string name="log_msg_crash">Crash in thread %1$s</string>
 </resources>

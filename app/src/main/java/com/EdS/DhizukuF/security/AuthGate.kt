@@ -1,6 +1,9 @@
 package com.EdS.DhizukuF.security
 
 import android.content.Context
+import android.widget.Toast
+import com.EdS.DhizukuF.R
+import com.EdS.DhizukuF.data.common.util.toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
@@ -19,6 +22,11 @@ class AuthGate(private val context: Context) {
 
     /** Runs [onGranted] at once, or after the user has passed the system prompt. */
     fun confirm(title: String, subtitle: String? = null, onGranted: () -> Unit) {
+        // A screen lock exists but the system cannot ask: the confirmation that was chosen must not be skipped.
+        if (settingsRepo.authMode.onConfirm && DeviceAuth.lockedButUnavailable(context)) {
+            context.toast(R.string.security_auth_unavailable_msg, Toast.LENGTH_LONG)
+            return
+        }
         if (!required()) {
             onGranted()
             return

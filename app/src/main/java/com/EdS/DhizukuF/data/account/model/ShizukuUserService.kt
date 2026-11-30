@@ -27,9 +27,9 @@ import java.util.Date
 import java.util.Locale
 
 class ShizukuUserService(private val context: Context) : UserService {
-    // 本地包管理器：仅传入包名字符串读取资源，不接收远程ApplicationInfo
+    // Local package manager: reads resources by package name only, never takes a remote ApplicationInfo
     private val basePackageManager by lazy { context.packageManager }
-    // Shizuku远程Binder服务
+    // Remote binder services through Shizuku
     private val userManager by lazy { IUserManager.Stub.asInterface(shizukuBinder(Context.USER_SERVICE)) }
     private val accountManager by lazy { IAccountManager.Stub.asInterface(shizukuBinder(Context.ACCOUNT_SERVICE)) }
     private val packageManager by lazy { IPackageManager.Stub.asInterface(shizukuBinder("package")) }
@@ -51,7 +51,9 @@ class ShizukuUserService(private val context: Context) : UserService {
 
     override suspend fun removeUser(user: UserEntity): Boolean = removeUser(user.id)
 
-    override suspend fun removeUser(userId: Int): Boolean = userManager.removeUser(userId)
+    override suspend fun removeUser(userId: Int): Boolean = requireShizukuPermissionGranted(context) {
+        userManager.removeUser(userId)
+    }
 
     override suspend fun getUsers(): List<UserEntity> = requireShizukuPermissionGranted(context) {
         (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
@@ -74,12 +76,12 @@ class ShizukuUserService(private val context: Context) : UserService {
             accountManager.getAuthenticatorTypes(userId).mapNotNull { description ->
                 try {
                     val packageName = description.packageName
-                    // 远程仅获取PackageInfo，不使用内部ApplicationInfo
+                    // Only PackageInfo is fetched remotely; the internal ApplicationInfo is not used
                     val packageInfo: PackageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
                         packageManager.getPackageInfo(packageName, flags, userId)
                     else packageManager.getPackageInfo(packageName, flags.toInt(), userId)
 
-                    // 本地PackageManager通过【包名字符串】读取资源，不传递远程ApplicationInfo
+                    // The local PackageManager reads resources by package name; no remote ApplicationInfo is passed
                     val appLabel = basePackageManager.getApplicationLabel(basePackageManager.getApplicationInfo(packageName, 0)).toString()
                     val descLabel = basePackageManager.getText(packageName, description.labelId, null).toString()
                     val label = if (appLabel == descLabel) appLabel else "$appLabel - $descLabel"

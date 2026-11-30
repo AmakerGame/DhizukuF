@@ -15,6 +15,11 @@ The newest changes are at the top.
   app first. Devices without `FEATURE_TELEPHONY` cannot turn hiding on (no way to dial the code). Customization (name / icon) is saved while hidden and applied when the app is shown again; on
   start `AppearanceManager.restore` keeps the entries off instead of bringing one back.
 
+- **Journal translated** (`ui/page/settings/logs/LogText.kt`): `Context.localizedLog()` maps the saved English texts
+  (and the owner status, exit code, internal error and crash patterns) to string resources (`log_msg_*`,
+  `log_owner_*`; English and Ukrainian). The file and the export keep the English text. The *Event* field of the
+  details window shows the translated title.
+
 ### New (build)
 - **minSdk 23 (Android 6.0)**: `minSdk` 24 -> 23 in `app` and `hub`; `tools:overrideLibrary` for `androidx.navigation*`
   and `rikka.shizuku.api` is back (same list as upstream Dhizuku); core library desugaring (`desugar_jdk_libs` 2.1.5) is
@@ -55,6 +60,20 @@ The newest changes are at the top.
   `gradle/gradle-daemon-jvm.properties`.
 - **Issue forms**: stale version hint `1.5.0 (8)` replaced by `2.1.0 (17)`; the "latest release" checkboxes
   name v2.1.0.
+- **Hub**: `HubProvider` adds the real caller (`dhizukuf_real_uid`, `dhizukuf_real_pid`) to the forwarded extras.
+  `MyDhizukuProvider.call()` keeps one service per real client for a hub signed with our key (package
+  `com.rosan.dhizuku`, `checkSignatures` match) instead of one for `hubUid:hubPid`, and logs the real uid. Everything
+  else goes to `DhizukuProvider.call()` unchanged, so an old hub or the original Dhizuku behave as before.
+- **AuthGate / permission dialog**: `DeviceAuth.lockedButUnavailable()` (a screen lock exists, the prompt cannot be
+  shown) refuses the action when a confirmation is required, instead of treating it as "no lock".
+- **ActivateViewModel.collectData**: any exception gives an empty list; `SecurityException` is caught too.
+- **HomePage**: a failed deactivation is shown, logged and written to the journal.
+- **MainActivity**: `started` survives a recreation (`onSaveInstanceState`).
+- **ShizukuUserService.removeUser** goes through `requireShizukuPermissionGranted`. Chinese comments translated.
+- **Resources**: `PLACEHOLDER` removed from `show_dish_label_desc`; corrupted `retry` in `values-lv`; the 22
+  `translatable="false"` strings are no longer copied into the 32 locale files (the stale `dish_err_not_owner` copy
+  overrode the default); Ukrainian terminology and `auth_mode_off`; Ukrainian changelogs 16 and 17.
+- **Gradle**: the keystore stream is closed (`use`) in `app` and `hub`.
 
 ### Updated
 - **Dhizuku-SERVER_API 0.2.0 -> 0.3.0** (what upstream Dhizuku 2.13.1 changed): user service start-up on Android 8.x and

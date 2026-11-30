@@ -92,7 +92,7 @@ class ActivateViewModel : ViewModel(), KoinComponent {
 
             val flags = PackageManager.GET_META_DATA
 
-            val data = packageManager.queryBroadcastReceivers(
+            val data = try { packageManager.queryBroadcastReceivers(
                 Intent(DeviceAdminReceiver.ACTION_DEVICE_ADMIN_ENABLED),
                 flags
             ).mapNotNull {
@@ -101,6 +101,7 @@ class ActivateViewModel : ViewModel(), KoinComponent {
                     return@mapNotNull DeviceAdminInfo(context, it)
                 } catch (_: XmlPullParserException) {
                 } catch (_: IOException) {
+                } catch (_: SecurityException) {
                 }
                 return@mapNotNull null
             }.filter {
@@ -116,6 +117,11 @@ class ActivateViewModel : ViewModel(), KoinComponent {
                 )
             }.sortedBy {
                 it.admin.packageName
+            } } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // The list could not be read: show an empty list instead of a spinner that never ends.
+                emptyList<ActivateViewData>()
             }
             state = state.copy(data = data, loading = false)
         }

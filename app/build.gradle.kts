@@ -32,7 +32,7 @@ val keystoreProps: Properties = Properties()
 for (name in arrayOf("r0s.properties", "debug.properties")) {
     val f: File = file("$keystoreDir/$name")
     if (!f.exists()) continue
-    keystoreProps.load(f.inputStream())
+    f.inputStream().use { keystoreProps.load(it) }
     break
 }
 

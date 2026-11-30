@@ -122,6 +122,11 @@ class RequestPermissionActivity : FragmentActivity(), KoinComponent {
      * Refuse and Block only take power away: they never ask, and neither do the timer and Back.
      */
     private fun allowWithConfirmation(subtitleRes: Int, decide: () -> Unit) {
+        if (settingsRepo.authMode.onConfirm && DeviceAuth.lockedButUnavailable(this)) {
+            // The lock exists but the system cannot ask for it now: do not allow without the chosen check.
+            android.widget.Toast.makeText(this, R.string.security_auth_unavailable_msg, android.widget.Toast.LENGTH_LONG).show()
+            return
+        }
         if (!settingsRepo.authMode.onConfirm || !DeviceAuth.canAuthenticate(this)) {
             decide()
             return
