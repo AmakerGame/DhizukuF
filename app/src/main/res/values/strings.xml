@@ -45,6 +45,7 @@
     <string name="owner_data_warning_continue">I understand, continue</string>
     <string name="finish">Finish</string>
     <string name="request_permission_text">Allow <b>%1$s</b> to access DhizukuF?</string>
+    <string name="request_permission_source_unverified">Android could not verify which app opened this request. Access is requested for %1$s. If you did not expect this request, deny it.</string>
     <string name="agree">Grant</string>
     <string name="refuse">Deny</string>
     <string name="settings">Settings</string>
@@ -78,6 +79,7 @@
     <string name="error_set_device_owner">Failed to set Device Owner. Please make sure there are no accounts on the device.</string>
     <string name="error_set_profile_owner">Failed to set Profile Owner. Please check your system configuration.</string>
     <string name="error_set_administrator">Failed to set Administrator. Please check your system configuration.</string>
+    <string name="error_transfer_ownership_requires_android_8">Dhizuku ownership transfer requires Android 8.0 or newer.</string>
     <string name="error_shizuku_not_work">Please activate Shizuku and grant the permission request</string>
 
     <string name="daemon_service_notification_title">DhizukuF Daemon</string>
@@ -118,7 +120,9 @@
     <string name="home_dish_help_title">How to use dish</string>
     <string name="home_dish_help_text">dish is not a terminal inside this app. It is a command-line tool: export the files, then run dish in a terminal app, best of all in Termux.\n\n1. Tap Export dish files and pick a folder.\n2. In Termux run termux-setup-storage once, copy dish and dish_dhizukuf.dex to $PREFIX/bin and run chmod +x $PREFIX/bin/dish.\n3. Type dish to open the console, or dish help for the commands.\n\nOn the first run DhizukuF asks you to approve access.</string>
     <string name="enable_dangerous">Enable dangerous commands</string>
-    <string name="enable_dangerous_desc">Allow risky actions for dish and the Dhizuku API: reboot, clearing app data, writing settings, changing permissions, direct API calls and similar. Off by default.</string>
+    <string name="enable_dangerous_desc">When on, DhizukuF removes its dangerous-command filters: dish and Dhizuku API clients may call any available method, including device wipe, owner changes, and actions against DhizukuF itself. Only enable this for apps you trust.</string>
+    <string name="unlimited_requests">Unlimited dish queue</string>
+    <string name="unlimited_requests_desc">Allow approved dish commands to queue without a limit. This affects the command queue only; new approval dialogs remain rate-limited. Off: up to 16 commands wait behind 4 running commands; extra requests are refused as busy. An unlimited queue can use more memory.</string>
     <string name="hub_title">Dhizuku Compatibility Hub</string>
     <string name="hub_desc">Lets apps written for the original Dhizuku use DhizukuF. Installs a small hidden plugin (com.rosan.dhizuku) signed with the same key and with the same version as DhizukuF. DhizukuF may close after the install; open it again.</string>
     <string name="hub_install">Install</string>

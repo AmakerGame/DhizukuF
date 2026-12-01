@@ -65,9 +65,9 @@ class DishCommands(
         if (a.size < n) throw UsageException(usage)
     }
 
-    /** Commands that would lock DhizukuF itself out must not touch its own package. */
+    /** Keep DhizukuF protected while dangerous commands are off; the switch deliberately removes this guard. */
     private fun selfGuard(action: String, vararg pkgs: String): Result? =
-        if (pkgs.any { it == context.packageName }) {
+        if (!dangerousEnabled && pkgs.any { it == context.packageName }) {
             notDone("refusing to $action DhizukuF itself (it would break the Device Owner app)")
         } else null
 
@@ -609,6 +609,14 @@ class DishCommands(
                 }
                 val add = a[0] == "add"
                 if (add) dpm.addUserRestriction(admin, name) else dpm.clearUserRestriction(admin, name)
+                // These mutations exist on Android 6, but the DPM read-back API used below does
+                // not. Preserve the operation and report that its result could not be verified.
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+                    return done(
+                        "restriction $name was ${if (add) "set" else "cleared"}; " +
+                            "status cannot be verified on Android 6"
+                    )
+                }
                 val on = dpm.getUserRestrictions(admin).getBoolean(name)
                 outcome(
                     on == add,

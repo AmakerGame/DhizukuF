@@ -31,6 +31,9 @@ class SecurityViewModel : ViewModel(), KoinComponent {
             settingsRepo.flowDangerousEnabled().collect { state = state.copy(dangerousEnabled = it) }
         }
         viewModelScope.launch(Dispatchers.IO) {
+            settingsRepo.flowUnlimitedRequests().collect { state = state.copy(unlimitedRequests = it) }
+        }
+        viewModelScope.launch(Dispatchers.IO) {
             settingsRepo.flowAuthMode().collect { state = state.copy(authMode = it) }
         }
         viewModelScope.launch(Dispatchers.IO) {
@@ -47,6 +50,10 @@ class SecurityViewModel : ViewModel(), KoinComponent {
 
     fun setDangerousEnabled(enabled: Boolean) {
         viewModelScope.launch(Dispatchers.IO) { settingsRepo.isDangerousEnabled = enabled }
+    }
+
+    fun setUnlimitedRequests(enabled: Boolean) {
+        viewModelScope.launch(Dispatchers.IO) { settingsRepo.isUnlimitedRequests = enabled }
     }
 
     fun setAuthMode(mode: AuthMode) {

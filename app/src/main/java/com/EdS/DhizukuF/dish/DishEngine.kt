@@ -43,16 +43,32 @@ object DishEngine : KoinComponent {
 
     // A command that hangs inside the system must not block a Binder thread forever.
     private const val COMMAND_TIMEOUT_S = 40L
-    private val pool = java.util.concurrent.Executors.newFixedThreadPool(4) { r ->
-        Thread(r, "dish-exec").apply { isDaemon = true }
+    private const val COMMAND_THREADS = 4
+    private const val MAX_QUEUED_COMMANDS = 16
+    private val commandQueue = object : java.util.concurrent.LinkedBlockingQueue<Runnable>() {
+        private val offerLock = Any()
+
+        override fun offer(e: Runnable): Boolean = synchronized(offerLock) {
+            if (!settingsRepo.isUnlimitedRequests && size >= MAX_QUEUED_COMMANDS) return@synchronized false
+            super.offer(e)
+        }
     }
+    private val pool = java.util.concurrent.ThreadPoolExecutor(
+        COMMAND_THREADS,
+        COMMAND_THREADS,
+        0L,
+        java.util.concurrent.TimeUnit.MILLISECONDS,
+        commandQueue
+    ) { r -> Thread(r, "dish-exec").apply { isDaemon = true } }
 
     // A caller that is not approved yet must not be able to tie up Binder threads (a waiting
     // request blocks one for up to 60 s) or flood the user with dialogs.
     private const val MAX_WAITERS = 4
     private const val DIALOG_COOLDOWN_MS = 10_000L
     private val waiters = java.util.concurrent.atomic.AtomicInteger(0)
-    private val waitingUids: MutableSet<Int> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    private val waitingUids: MutableSet<Int> = java.util.Collections.newSetFromMap(
+        java.util.concurrent.ConcurrentHashMap<Int, Boolean>()
+    )
     private val lastDialog = java.util.concurrent.ConcurrentHashMap<Int, Long>()
 
     class Reply(
@@ -226,14 +242,17 @@ object DishEngine : KoinComponent {
     }
 
     private fun launchDialog(context: Context, uid: Int) {
+        val token = DishApproval.createInternalRequestToken(uid)
         try {
             context.startActivity(
                 Intent()
                     .setClassName(context.packageName, RequestPermissionActivity::class.java.name)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     .putExtra(DhizukuVariables.PARAM_CLIENT_UID, uid)
+                    .putExtra(DishApproval.EXTRA_INTERNAL_REQUEST_TOKEN, token)
             )
         } catch (e: Exception) {
+            DishApproval.cancelInternalRequestToken(token)
             // Background start can be refused; the app list still has the pending entry.
             Log.w(TAG, "cannot open the approval dialog", e)
         }

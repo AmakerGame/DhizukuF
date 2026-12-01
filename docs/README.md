@@ -1,6 +1,8 @@
 English | [简体中文](README_zh_rCN.md) | [繁体中文](README_zh_Hant.md) | [日本語](README_ja.md) | [Русский](README_ru.md)
 |-|-|-|-|-|
 
+> Archived upstream Dhizuku README translation, not the DhizukuF manual. For current DhizukuF information, see the [project README](../README.md). The original English upstream README is kept in [README_ORIGINAL.md](README_ORIGINAL.md).
+
 
 # Dhizuku
 
@@ -32,7 +34,7 @@ detailed guide.
 
 ## Supported Versions
 
-Android 8.0 ~ 17
+Android 6.0 ~ 17
 
 ## For Developers
 

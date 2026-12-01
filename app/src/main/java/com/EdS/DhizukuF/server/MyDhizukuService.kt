@@ -36,12 +36,6 @@ class MyDhizukuService(context: Context, admin: ComponentName?, client: IDhizuku
 
     private companion object {
         const val TAG = "MyDhizukuService"
-
-        /**
-         * With *Enable dangerous commands* on, the whole API is open (that is what the switch means). Set this to
-         * true to keep wipe / factory reset / removing a user blocked even then, as `dish api` does.
-         */
-        const val BLOCK_CATASTROPHIC_EVEN_WHEN_ON = false
     }
 
     override fun getVersionName(): String = "$versionCode"
@@ -55,22 +49,21 @@ class MyDhizukuService(context: Context, admin: ComponentName?, client: IDhizuku
     override fun onRemoteTransact(binder: IBinder, code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
         val uid = Binder.getCallingUid()
         val foreign = uid != Process.myUid()
-        if (foreign) {
-            val dangerousOn = settingsRepo.isDangerousEnabled
-            if (!dangerousOn || BLOCK_CATASTROPHIC_EVEN_WHEN_ON) {
-                // refuse strangers first, so that they learn nothing about the rules
-                enforceCallingPermission("remote_transact")
-                val method = DangerousCalls.dangerousMethod(binder, code, catastrophicOnly = dangerousOn)
-                if (method != null) {
-                    Log.w(TAG, "blocked a dangerous call: $method (uid $uid)")
-                    LogManager.log(
-                        LogEvent.CommandBlocked, uid = uid, command = method,
-                        message = "Needs \"Enable dangerous commands\" in Security"
-                    )
-                    throw SecurityException(
-                        "$method is a dangerous call: switch on \"Enable dangerous commands\" in DhizukuF settings"
-                    )
-                }
+        if (foreign && !settingsRepo.isDangerousEnabled) {
+            // When enabled, the switch deliberately removes every DhizukuF method filter, including
+            // catastrophic-call checks. Caller approval and signature checks still run in the base API.
+            // Refuse strangers first, so that they learn nothing about the rules.
+            enforceCallingPermission("remote_transact")
+            val method = DangerousCalls.dangerousMethod(binder, code)
+            if (method != null) {
+                Log.w(TAG, "blocked a dangerous call: $method (uid $uid)")
+                LogManager.log(
+                    LogEvent.CommandBlocked, uid = uid, command = method,
+                    message = "Needs \"Enable dangerous commands\" in Security"
+                )
+                throw SecurityException(
+                    "$method is a dangerous call: switch on \"Enable dangerous commands\" in DhizukuF settings"
+                )
             }
         }
         // The journal (Settings > Logs). When it is off, nothing below costs more than one cached lookup.

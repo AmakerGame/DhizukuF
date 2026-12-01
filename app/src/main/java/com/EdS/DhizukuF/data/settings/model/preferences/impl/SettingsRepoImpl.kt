@@ -59,6 +59,9 @@ class SettingsRepoImpl : SettingsRepo, KoinComponent {
     override fun flowDangerousEnabled(): Flow<Boolean> =
         prefs.asFlow("dangerous_enabled", false)
 
+    override fun flowUnlimitedRequests(): Flow<Boolean> =
+        prefs.asFlow("unlimited_requests", false)
+
     override fun flowDishEnabled(): Flow<Boolean> =
         prefs.asFlow("dish_enabled", true)
 
@@ -244,6 +247,12 @@ class SettingsRepoImpl : SettingsRepo, KoinComponent {
         get() = prefs.getBoolean("dangerous_enabled", false)
         set(value) = prefs.edit(true) {
             putBoolean("dangerous_enabled", value)
+        }
+
+    override var isUnlimitedRequests: Boolean
+        get() = prefs.getBoolean("unlimited_requests", false)
+        set(value) = prefs.edit(true) {
+            putBoolean("unlimited_requests", value)
         }
 
     override var isDishEnabled: Boolean

@@ -1,6 +1,8 @@
 [English](README.md) | 简体中文 | [繁体中文](README_zh_Hant.md) | [日本語](README_ja.md) | [Русский](README_ru.md)
 |-|-|-|-|-|
 
+> 本页是原版 Dhizuku 的 README 翻译，不是 DhizukuF 文档。DhizukuF 的当前说明请查看[项目 README](../README.md)。
+
 # Dhizuku
 
 [![Downloads](https://img.shields.io/github/downloads/iamr0s/Dhizuku/total?label=Downloads)](https://github.com/iamr0s/Dhizuku/releases)
@@ -20,7 +22,7 @@
 
 ## 支持版本
 
-Android 8.0 ~ 17
+Android 6.0 ~ 17
 
 ## 激活教程
 

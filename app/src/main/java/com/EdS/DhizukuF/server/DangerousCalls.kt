@@ -94,7 +94,7 @@ object DangerousCalls {
         return if (hit) name else null
     }
 
-    private val unresolvable = ConcurrentHashMap.newKeySet<String>()
+    private val unresolvable = java.util.Collections.newSetFromMap(ConcurrentHashMap<String, Boolean>())
 
     /**
      * "IDevicePolicyManager.setApplicationHidden" for the journal, or null when the name is not known. Used only

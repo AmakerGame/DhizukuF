@@ -98,7 +98,8 @@ class RequestPermissionActivity : FragmentActivity(), KoinComponent {
         val timeLeft: Int = AUTO_DENY_SECONDS,
         val timedOut: Boolean = false,
         val shouldShowDialog: Boolean = true,
-        val block: Boolean = false
+        val block: Boolean = false,
+        val callerVerified: Boolean = false
     )
 
     private val coroutineScope = CoroutineScope(
@@ -320,17 +321,35 @@ class RequestPermissionActivity : FragmentActivity(), KoinComponent {
             return false
         }
 
-        // API 31+: the activity must be started by that uid, or by DhizukuF itself (dish).
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        // dish is launched by DhizukuF itself, so its one-time in-process token verifies the
+        // request even on Android versions that do not expose the activity's launching UID.
+        // For external Dhizuku clients, getLaunchedFromUid exists only on API 34+; older versions
+        // cannot verify the source, so keep the request working but warn before the user decides.
+        var callerVerified = DishApproval.consumeInternalRequestToken(
+            uid,
+            runCatching {
+                intent.getStringExtra(DishApproval.EXTRA_INTERNAL_REQUEST_TOKEN)
+            }.getOrNull()
+        )
+        if (!callerVerified && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             val from = launchedFromUid
             val self = applicationInfo.uid
-            if (from != uid && from != self && from != Process.SYSTEM_UID) {
+            val trustedHub = from >= 0 &&
+                packageManager.getPackagesForUid(from)?.contains("com.rosan.dhizuku") == true &&
+                packageManager.checkSignatures(from, Process.myUid()) == PackageManager.SIGNATURE_MATCH
+            if (from >= 0 && from != uid && from != self && from != Process.SYSTEM_UID && !trustedHub) {
                 Log.w(
                     "RequestPermission",
                     "refuse dialog: launchedFromUid=$from but client uid=$uid"
                 )
                 return false
             }
+            callerVerified = from == uid || from == self || from == Process.SYSTEM_UID
+            if (!callerVerified) {
+                Log.w("RequestPermission", "launch source is not verifiable for client uid $uid")
+            }
+        } else if (!callerVerified) {
+            Log.w("RequestPermission", "launch source cannot be verified before API 34 for client uid $uid")
         }
 
         // The binder is optional: DhizukuF opens this dialog for a dish terminal
@@ -343,7 +362,8 @@ class RequestPermissionActivity : FragmentActivity(), KoinComponent {
         state = ViewState(
             uid = uid,
             signature = packageManager.getPackageInfoForUid(uid)?.signature ?: "",
-            listener = listener
+            listener = listener,
+            callerVerified = callerVerified
         )
         LogManager.log(
             LogEvent.AppRequestedAccess, uid = uid,
@@ -485,6 +505,14 @@ class RequestPermissionActivity : FragmentActivity(), KoinComponent {
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                if (!state.callerVerified) {
+                    Text(
+                        text = stringResource(R.string.request_permission_source_unverified, packageName),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                        textAlign = TextAlign.Center
                     )
                 }
             }

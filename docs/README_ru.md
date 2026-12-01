@@ -1,6 +1,8 @@
 [English](README.md) | [简体中文](README_zh_rCN.md) | [繁体中文](README_zh_Hant.md) | [日本語](README_ja.md) | Русский
 |-|-|-|-|-|
 
+> Это перевод README оригинального Dhizuku, а не руководство DhizukuF. Актуальная информация о DhizukuF — в [README проекта](../README.md).
+
 # Dhizuku
 
 [![Downloads](https://img.shields.io/github/downloads/iamr0s/Dhizuku/total?label=Downloads)](https://github.com/iamr0s/Dhizuku/releases)

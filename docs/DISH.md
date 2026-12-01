@@ -3,7 +3,7 @@
 `dish` runs Device Owner commands from any terminal (Termux, `adb shell`, any shell app),
 the same way `rish` works for Shizuku.
 
-1. In DhizukuF (it must be the Device Owner) open the **Terminal (dish)** card → **Export dish files**
+1. Activate DhizukuF as Device Owner, Profile Owner or Administrator, then open the **Terminal (dish)** card → **Export dish files**
    and pick a folder. Two files are written: `dish` and `dish_dhizukuf.dex`.
 2. Put both files together where your terminal can run scripts:
    - Termux: `cp /sdcard/<folder>/dish* $PREFIX/bin/ && chmod +x $PREFIX/bin/dish`
@@ -17,7 +17,9 @@ the same way `rish` works for Shizuku.
    does not start. (`DISH_SKIP_CHECK=1` skips the check.)
 4. The first run sends a registration request: the terminal appears in **DhizukuF > App management**
    (switch off) and the usual approval dialog opens, e.g. "Allow Termux (dish) to use Dhizuku?".
-   dish waits up to 60 seconds; you can also flip the switch in the list. Later the entry can be
+   If Android cannot verify which app opened the request, the dialog shows a warning; check the
+   displayed app carefully before allowing it. dish waits up to 60 seconds; you can also flip the
+   switch in the list. Later the entry can be
    blocked or removed from the same list: switching a terminal **off** makes it disappear (the next dish request
    registers it again), a refused or unanswered request leaves nothing behind, and a *blocked* terminal stays listed so
    the block is kept.
@@ -161,11 +163,17 @@ forms and answers `NOT DONE: '<command>' is a dangerous command and is switched 
 | `ime` | `allow`, `reset` |
 
 `dish help` marks these commands with `!`, `dish help COMMAND` has a `Dangerous:` line and
-`dish status` shows whether the switch is on. The same switch applies to the regular Dhizuku API: while
-it is off, dangerous calls of an API client are refused, and with it on the API is open (see
-[SECURITY.md](../SECURITY.md) for the list). While the switch is off, `dish api` also refuses
-wipe, factory reset, removing users and similar calls; with it on, `dish api` can call them too —
-approved terminals are trusted apps (see [SECURITY.md](../SECURITY.md)).
+`dish status` shows whether the switch is on. When the switch is **on**, DhizukuF removes its
+command-level dangerous-call filters for both dish and the regular Dhizuku API. This includes
+direct API calls, wipe, factory reset, removing users, owner changes, and actions against DhizukuF
+itself such as hiding it or clearing its data. App approval, signature checks, block/whitelist
+settings and Android's own permission checks still apply; Android may refuse actions it does not
+permit. Only enable it for apps you trust (see [SECURITY.md](../SECURITY.md)).
+
+**Security > Unlimited dish queue** controls the queue for approved dish commands. Off by default,
+DhizukuF runs four commands at a time and queues up to 16 more; extra requests are refused as busy.
+Turning it on removes the queue limit. The queue can then use more memory if a client sends many
+commands.
 
 ## Device Owner, Profile Owner and Administrator
 

@@ -219,7 +219,13 @@ class ActivateViewModel : ViewModel(), KoinComponent {
     }
 
     @SuppressLint("NewApi")
-    private suspend fun activateByDhizuku(comp: ComponentName, type: OwnerType) =
+    private suspend fun activateByDhizuku(comp: ComponentName, type: OwnerType) {
+        // DevicePolicyManager.transferOwnership was added in Android 8.0 (API 26).
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            throw UnsupportedOperationException(
+                context.getString(R.string.error_transfer_ownership_requires_android_8)
+            )
+        }
         requireDhizukuPermissionGranted {
             requireBinderWrapperDevicePolicyManager(wrapper = {
                 Dhizuku.binderWrapper(it)
@@ -228,6 +234,7 @@ class ActivateViewModel : ViewModel(), KoinComponent {
             }
             verifyActivated(comp, type)
         }
+    }
 
     @SuppressLint("PrivateApi")
     private suspend fun activateAsDeviceOwnerByShizuku(who: ComponentName) =

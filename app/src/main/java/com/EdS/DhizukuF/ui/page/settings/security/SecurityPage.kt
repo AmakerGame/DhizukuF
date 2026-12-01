@@ -222,6 +222,22 @@ fun SecurityPage(
                         )
 
                         SwitchRow(
+                            title = stringResource(R.string.unlimited_requests),
+                            description = stringResource(R.string.unlimited_requests_desc),
+                            checked = state.unlimitedRequests,
+                            onCheckedChange = { enabled ->
+                                if (enabled) {
+                                    gate.confirm(promptTitle, promptSecurity) {
+                                        viewModel.setUnlimitedRequests(true)
+                                    }
+                                } else {
+                                    viewModel.setUnlimitedRequests(false)
+                                }
+                            },
+                            titleColor = if (state.unlimitedRequests) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+                        )
+
+                        SwitchRow(
                             title = stringResource(R.string.secret_code_open),
                             description = stringResource(R.string.secret_code_open_desc),
                             checked = state.secretCodeEnabled,

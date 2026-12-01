@@ -13,12 +13,10 @@ device. This page explains how dish is protected and how to report a problem.
 - **Off means off.** With *Enable dish* switched off, or when DhizukuF is not an owner, dish
   requests are refused before anything is registered or any dialog is shown.
 - **Hardened entry points.** The handshake receiver ignores malformed data and limits parallel
-  handshakes; unapproved callers cannot tie up Binder threads (at most 4 waiting requests, one per
-  app) or flood the approval dialog (one dialog per 10 seconds per app); command lines are size-limited;
-  internal error details are not sent to callers.
-- **Dangerous calls are blocked while the switch is off.** `wipe*`, factory reset, removing users, removing the
-  owner, ownership transfer and password reset are not available through `dish api`, and dish refuses to
-  hide, suspend or clear the data of DhizukuF itself.
+  handshakes; unapproved callers cannot tie up Binder threads (at most 4 waiting approval requests,
+  one per app) or flood the approval dialog (one dialog per 10 seconds per app); command lines are
+  size-limited; internal error details are not sent to callers. Approved dish commands run four at a
+  time and queue up to 16 more by default. *Security > Unlimited dish queue* removes that queue limit.
 - **Dangerous commands are off by default.** *Security > Enable dangerous commands* gates reboot,
   clearing app data, writing settings, changing permissions, disabling the keyguard or status bar,
   enabling ADB, setting private DNS and all direct `dish api` calls. It applies to the regular Dhizuku API too.
@@ -29,10 +27,14 @@ device. This page explains how dish is protected and how to report a problem.
   password reset, reboot, clearing app data, writing settings, permissions, keyguard, status bar, lock task, VPN,
   time, input methods, private DNS, uninstalling) is refused with a `SecurityException`. `remote_process`,
   `bind_user_service` and `set_delegated_scopes` run client code as the owner or give owner powers away and cannot be
-  filtered by method, so they are refused as a whole. With the switch **on** the API is open: everything passes,
-  including wipe and factory reset — for `dish api` too (approved terminals are trusted apps). A method that cannot
-  be recognised (the system hides its transaction names) is let through and a warning is written to the log. Approved
-  Dhizuku API clients are still trusted apps: approve only those you trust.
+  filtered by method, so they are refused as a whole while the switch is off. With the switch **on**, DhizukuF removes
+  all of its dangerous-command filters and dish's self-protection checks: any method available to that client can be
+  called, including wipe, factory reset, user removal, owner changes, and actions against DhizukuF itself such as
+  hiding it or clearing its data. App approvals, signature checks, blocked status, whitelist mode and Android's own
+  permission enforcement still apply. The system may refuse an action that Android does not permit. Approved clients
+  can run every command the system allows, so approve only apps you trust. While the switch is off, an API transaction
+  that Android hides from the method-name reader cannot be classified and may pass through; DhizukuF writes a warning
+  when it cannot read those names.
 - **Screen-lock confirmation (Security > Require device authentication).** Off by default. *Only on confirmation*:
   Allow, Refuse and Block in the permission dialog ("Allow an app to use DhizukuF?") and the same decisions in App
   management ask for the screen lock (PIN, pattern, password), fingerprint or face first; doing nothing (the timer, Back)
@@ -70,8 +72,10 @@ device. This page explains how dish is protected and how to report a problem.
 - Approving a terminal gives it the full power of the Device Owner. Approve only terminal apps you trust,
   and keep the exported `dish` and `dish_dhizukuf.dex` files in a folder only you can write to
   (anyone who can replace the `.dex` can run code as your terminal).
-- The permission dialog of the Dhizuku API identifies the requesting app by the uid it receives in the
-  request (inherited from upstream Dhizuku). Check the app name and icon in the dialog before you allow.
+- Android does not expose the launching app's UID to this activity on every supported version. When DhizukuF cannot
+  verify the source, the permission dialog shows a warning. The displayed app is the UID named in the request; deny
+  unexpected requests. A grant is stored for that displayed UID, while API calls are still checked against the real
+  Binder caller UID.
 
 ## Reporting a vulnerability
 

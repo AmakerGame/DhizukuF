@@ -43,6 +43,7 @@
     <string name="owner_data_warning_continue">Розумію, продовжити</string>
     <string name="finish">Готово</string>
     <string name="request_permission_text">Дозволити <b>%1$s</b> доступ до DhizukuF?</string>
+    <string name="request_permission_source_unverified">Android не зміг перевірити, який застосунок відкрив цей запит. Доступ запитується для %1$s. Якщо ви не очікували цього запиту, відмовте.</string>
     <string name="agree">Дозволити</string>
     <string name="refuse">Заборонити</string>
     <string name="settings">Налаштування</string>
@@ -77,6 +78,7 @@
     <string name="daemon_service_notification_text">Це сповіщення DhizukuF, необхідне для того, щоб сервіс був доступний у будь-який час.</string>
     <string name="error_set_device_owner">Не вдалося встановити власника пристрою. Переконайтеся, що на пристрої немає облікових записів.</string>
     <string name="error_set_profile_owner">Не вдалося встановити власника профілю. Перевірте конфігурацію системи.</string>
+    <string name="error_transfer_ownership_requires_android_8">Передавання прав власника через Dhizuku потребує Android 8.0 або новішої версії.</string>
     <string name="error_shizuku_not_work">Активуйте Shizuku та надайте запитаний дозвіл</string>
     <string name="home_dish_title">Термінал (dish)</string>
     <string name="home_dish_dsp">Виконуйте команди власника пристрою з будь-якого термінала (Termux, adb shell та інших), як rish для Shizuku. Експортуйте файли dish і dish_dhizukuf.dex та запустіть dish.</string>
@@ -96,7 +98,9 @@
     <string name="home_dish_help_title">Як користуватися dish</string>
     <string name="home_dish_help_text">dish — це не термінал усередині застосунку, а інструмент командного рядка: експортуйте файли, а потім запустіть dish у програмі-терміналі, найкраще в Termux.\n\n1. Натисніть «Експортувати файли dish» і виберіть папку.\n2. У Termux один раз виконайте termux-setup-storage, скопіюйте dish і dish_dhizukuf.dex у $PREFIX/bin та виконайте chmod +x $PREFIX/bin/dish.\n3. Введіть dish, щоб відкрити консоль, або dish help, щоб побачити команди.\n\nПід час першого запуску DhizukuF попросить підтвердити доступ.</string>
     <string name="enable_dangerous">Увімкнути небезпечні команди</string>
-    <string name="enable_dangerous_desc">Дозволяє ризиковані дії для dish і Dhizuku API: перезавантаження, очищення даних застосунків, запис налаштувань, зміну дозволів, прямі виклики API тощо. За замовчуванням вимкнено.</string>
+    <string name="enable_dangerous_desc">Коли ввімкнено, DhizukuF знімає власні фільтри небезпечних команд: клієнти dish і Dhizuku API можуть викликати будь-який доступний метод, зокрема стерти пристрій, змінити власника або змінити сам DhizukuF. Вмикайте лише для програм, яким довіряєте.</string>
+    <string name="unlimited_requests">Необмежена черга dish</string>
+    <string name="unlimited_requests_desc">Дозволяє необмежено ставити схвалені команди dish у чергу. Це стосується лише черги команд; показ нових запитів на доступ і далі обмежений. Коли вимкнено, у черзі чекають до 16 команд, ще 4 виконуються; наступні запити отримують відмову «dish зайнятий». Необмежена черга може споживати більше пам’яті.</string>
     <string name="hub_title">Хаб сумісності Dhizuku</string>
     <string name="hub_desc">Дозволяє застосункам, написаним для оригінального Dhizuku, працювати з DhizukuF. Встановлює маленький прихований плагін (com.rosan.dhizuku), підписаний тим самим ключем і тієї самої версії, що й DhizukuF. Після встановлення DhizukuF може закритися, відкрийте його знову.</string>
     <string name="hub_install">Встановити</string>

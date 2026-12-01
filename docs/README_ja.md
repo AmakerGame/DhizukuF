@@ -1,6 +1,8 @@
 [English](README.md) | [简体中文](README_zh_rCN.md) | [繁体中文](README_zh_Hant.md) | 日本語 | [Русский](README_ru.md)
 |-|-|-|-|-|
 
+> このページは元のDhizukuのREADME翻訳で、DhizukuFの説明書ではありません。DhizukuFの最新情報は[プロジェクトのREADME](../README.md)をご覧ください。
+
 
 # Dhizuku
 
@@ -25,7 +27,7 @@
 
 ## 対応バージョン
 
-Android 8.0 ~ 17
+Android 6.0 ~ 17
 
 ## 開発者向け
 
