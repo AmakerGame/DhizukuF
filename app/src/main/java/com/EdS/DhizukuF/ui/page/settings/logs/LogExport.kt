@@ -8,6 +8,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import com.EdS.DhizukuF.R
 import com.EdS.DhizukuF.data.common.util.toast
 import com.EdS.DhizukuF.logging.LogManager
@@ -26,6 +27,7 @@ import java.util.Locale
 @Composable
 fun rememberLogExporter(): () -> Unit {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
         if (uri != null) scope.launch {
@@ -43,7 +45,7 @@ fun rememberLogExporter(): () -> Unit {
             } catch (_: ActivityNotFoundException) {
                 scope.launch {
                     val path = withContext(Dispatchers.IO) { saveInAppFolder(context, name) }
-                    if (path != null) context.toast(context.getString(R.string.logs_export_saved_to, path), android.widget.Toast.LENGTH_LONG)
+                    if (path != null) context.toast(resources.getString(R.string.logs_export_saved_to, path), android.widget.Toast.LENGTH_LONG)
                     else context.toast(R.string.logs_export_failed)
                 }
             }

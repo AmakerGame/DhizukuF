@@ -29,8 +29,8 @@ jobs:
               missing=1
             fi
           done
-          if [ -d keystore ] && [ ! -f keystore/debug.properties ]; then
-            echo "::error::keystore/debug.properties is missing in the repository (git add -f keystore)"
+          if [ -d keystore ] && [ ! -f keystore/r0s.properties ] && [ ! -f keystore/debug.properties ]; then
+            echo "::error::keystore/r0s.properties and keystore/debug.properties are both missing"
             missing=1
           fi
           exit $missing
@@ -45,10 +45,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Build dish client (dex)
-        # Rebuilds dish_dhizukuf.dex from dish-client/src with d8. If anything fails, the committed dex
-        # is kept. Set the repository variable DISH_REBUILD_DEX to "false" to always use the committed file.
+        # Rebuilds dish_dhizukuf.dex from dish-client/src with d8. A failure stops the build so it cannot
+        # silently ship a stale client. Set DISH_REBUILD_DEX=false only when deliberately using the checked-in dex.
         if: ${{ vars.DISH_REBUILD_DEX != 'false' }}
-        continue-on-error: true
         run: sh dish-client/build.sh
 
       - name: Set environments

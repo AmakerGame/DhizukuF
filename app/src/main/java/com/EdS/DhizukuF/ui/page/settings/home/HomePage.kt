@@ -134,6 +134,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -746,6 +747,7 @@ private fun LazyItemScope.DishWidget() {
 @Composable
 private fun LazyItemScope.AdministratorWidget() {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val isAdmin = DhizukuState.state.isAdministrator
     var adbCommandDialog by remember { mutableStateOf(false) }
     val adminCommand = "adb shell dpm set-active-admin ${DhizukuState.admin.flattenToShortString()}"
@@ -765,7 +767,7 @@ private fun LazyItemScope.AdministratorWidget() {
                     .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, DhizukuState.admin)
                     .putExtra(
                         DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                        context.getString(R.string.administrator_explanation)
+                        resources.getString(R.string.administrator_explanation)
                     )
             )
         }
@@ -969,6 +971,7 @@ private fun LazyItemScope.AdbWidget() {
 @Composable
 private fun LazyItemScope.DeactivateWidget() {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val manager = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
     var state by remember {
         mutableStateOf(false)
@@ -1010,7 +1013,7 @@ private fun LazyItemScope.DeactivateWidget() {
                 Log.w("Deactivate", "cannot deactivate", cause)
                 com.EdS.DhizukuF.logging.LogManager.error("Deactivate failed", cause)
                 context.toast(
-                    context.getString(R.string.error_occurred, cause.message ?: cause.javaClass.simpleName),
+                    resources.getString(R.string.error_occurred, cause.message ?: cause.javaClass.simpleName),
                     android.widget.Toast.LENGTH_LONG
                 )
             }

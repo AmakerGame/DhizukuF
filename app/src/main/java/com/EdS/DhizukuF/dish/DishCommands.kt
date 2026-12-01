@@ -167,8 +167,15 @@ class DishCommands(
             "private-dns" -> first != null && first != "status"
             "uninstall" -> true
             "lock-task" -> first == "set" || first == "clear"
-            "vpn" -> first == "on"
+            // Turning the VPN off can remove the device's only network protection.
+            "vpn" -> first == "on" || first == "off"
+            // These can disable automatic backup or weaken the screen-lock timeout policy.
+            "backup" -> first == "off"
+            "lock-timeout" -> first == "set"
+            // Turning automatic time off can break certificate checks and make device timestamps unreliable.
+            "auto-time", "auto-timezone" -> first == "off"
             "time" -> first == "set"
+            "timezone" -> true
             "ime" -> first == "allow" || first == "reset"
             "adb-wifi" -> first == "enable"
             else -> false
@@ -1452,7 +1459,7 @@ class DishCommands(
             Entry("bugreport", DEV, "bugreport", "Ask Android to take a bug report (the user confirms it)."),
             Entry("lock-task", DEV, "lock-task status|set PKG...|clear", "Kiosk mode: apps allowed to pin themselves.",
                 "lock-task set com.example.kiosk"),
-            Entry("vpn", DEV, "vpn on PKG [lockdown] | off | status", "Always-on VPN; lockdown blocks traffic without it.",
+            Entry("vpn", DEV, "vpn on PKG [lockdown] | off | status", "Always-on VPN; enabling or disabling it needs the dangerous-command switch.",
                 "vpn on org.example.vpn lockdown"),
             Entry("location", DEV, "location on|off|status", "Turn device location on or off."),
             Entry("backup", DEV, "backup on|off|status", "Turn the backup service on or off."),
@@ -1508,7 +1515,7 @@ class DishCommands(
         private val DANGEROUS_COMMANDS = setOf(
             "reboot", "clear-data", "wipe", "api", "settings", "permission", "permission-policy",
             "keyguard", "status-bar", "adb", "private-dns", "uninstall", "lock-task", "vpn", "time",
-            "ime", "adb-wifi"
+            "ime", "adb-wifi", "backup", "lock-timeout", "auto-time", "auto-timezone", "timezone"
         )
 
         private val OWNER_NOTES = mapOf(

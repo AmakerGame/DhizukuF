@@ -19,6 +19,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.EdS.DhizukuF.R
@@ -35,6 +36,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun CompatHubCard() {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var status by remember { mutableStateOf<CompatHub.Status?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -60,7 +62,7 @@ fun CompatHubCard() {
             if (!outcome.ok) {
                 Toast.makeText(
                     context,
-                    context.getString(R.string.hub_failed, outcome.message),
+                    resources.getString(R.string.hub_failed, outcome.message),
                     Toast.LENGTH_LONG
                 ).show()
             }

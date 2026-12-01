@@ -4,7 +4,6 @@ import com.EdS.DhizukuF.logging.LogManager
 
 import com.EdS.DhizukuF.logging.LogEvent
 
-import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
 import android.content.BroadcastReceiver
@@ -158,8 +157,8 @@ class DaemonService : Service(), KoinComponent {
             return
         }
         val show = settingsRepo.isDaemonNotificationEnabled
-        val importance = if (show) NotificationManager.IMPORTANCE_LOW
-        else NotificationManager.IMPORTANCE_MIN
+        val importance = if (show) NotificationManagerCompat.IMPORTANCE_LOW
+        else NotificationManagerCompat.IMPORTANCE_MIN
         val manager = NotificationManagerCompat.from(this)
         val channel = NotificationChannelCompat.Builder(NOTIFICATION_CHANNEL_ID, importance)
             .setName(getString(R.string.daemon_service_notification_title))

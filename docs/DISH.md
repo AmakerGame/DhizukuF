@@ -40,7 +40,7 @@ All dish console output is English only.
 | `uninstall PKG` | silent uninstall as Device Owner (dangerous) |
 | `app-restrictions get\|set\|clear PKG [KEY VALUE]` | managed configuration of an app; `true`/`false` and numbers are typed |
 | `lock-task status\|set PKG...\|clear` | kiosk: apps allowed to pin themselves (dangerous to change) |
-| `vpn on PKG [lockdown]`, `vpn off`, `vpn status` | always-on VPN (turning it on is dangerous) |
+| `vpn on PKG [lockdown]`, `vpn off`, `vpn status` | always-on VPN (changing it needs Enable dangerous commands) |
 | `location`, `backup`, `lock-timeout`, `time set`, `adb-wifi`, `ime`, `bugreport` | location on/off, backup service, longest screen-lock time, set the clock, wireless debugging, allowed keyboards, bug report |
 
 Commands that run longer than 40 seconds are stopped with `NOT DONE`, so a stuck system call cannot block DhizukuF.
@@ -158,8 +158,12 @@ forms and answers `NOT DONE: '<command>' is a dangerous command and is switched 
 | `adb`, `adb-wifi` | `enable` |
 | `private-dns` | setting a value (`status` is allowed) |
 | `lock-task` | `set`, `clear` |
-| `vpn` | `on` |
+| `vpn` | `on`, `off` |
 | `time` | `set` |
+| `timezone` | always |
+| `backup` | `off` |
+| `lock-timeout` | `set` |
+| `auto-time`, `auto-timezone` | `off` |
 | `ime` | `allow`, `reset` |
 
 `dish help` marks these commands with `!`, `dish help COMMAND` has a `Dangerous:` line and
@@ -267,8 +271,9 @@ The client is plain Java in `dish-client/src` (no dependencies). The prebuilt de
 `build.sh` checks the result with `dish-client/verify_dex.py` (header, checksums, sorted tables, instruction
 streams) before it replaces the committed file. The workflow **Rebuild dish dex** runs it whenever `dish-client/` changes on GitHub and commits the new
 `dish_dhizukuf.dex` back to the branch (run `git pull` afterwards; the branch must allow pushes from
-`github-actions`). The build and release workflows run it too, before `assembleRelease`; if it
-fails the committed dex is kept, and the repository variable `DISH_REBUILD_DEX=false` switches the rebuild off.
+`github-actions`). The build and release workflows run it too, before `assembleRelease`, and stop if it
+fails so an old client cannot be silently shipped with newer app code. Set `DISH_REBUILD_DEX=false` only
+when deliberately using the checked-in DEX.
 Client 1.1 improvements (API-aware broadcast order, more handshake attempts, `pingBinder`,
 `reconnect`, `;` chains, `--help` / `--version`, history `!n`, shell-like escapes) take effect after
 this rebuild.

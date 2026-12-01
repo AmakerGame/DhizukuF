@@ -16,8 +16,12 @@ object DishAudit {
 
     @Synchronized
     fun record(uid: Int, pkg: String, args: List<String>, code: Int) {
-        val words = if (args.firstOrNull()?.lowercase() in setOf("batch", "api", "call")) 2 else 3
-        val shown = args.take(words).joinToString(" ") + if (args.size > words) " ..." else ""
+        val shown = if (args.firstOrNull()?.equals("batch", ignoreCase = true) == true) {
+            "batch (${(args.size - 1).coerceAtLeast(0)} commands)"
+        } else {
+            val words = if (args.firstOrNull()?.lowercase() in setOf("api", "call")) 2 else 3
+            args.take(words).joinToString(" ") + if (args.size > words) " ..." else ""
+        }
         lines.addLast("${format.format(Date())}  uid=$uid $pkg  exit=$code  $shown")
         while (lines.size > MAX) lines.removeFirst()
     }

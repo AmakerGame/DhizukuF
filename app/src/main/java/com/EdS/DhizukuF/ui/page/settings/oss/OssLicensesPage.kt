@@ -29,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
@@ -54,9 +55,10 @@ fun OssLicensesPage(
     navController: NavController
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val libraries by produceState<List<OssLibrary>>(emptyList()) {
         value = runCatching {
-            context.resources.openRawResource(R.raw.licenses).use { stream ->
+            resources.openRawResource(R.raw.licenses).use { stream ->
                 val root = JSONObject(stream.bufferedReader().readText())
                 val array = root.optJSONArray("libraries") ?: return@use emptyList()
                 buildList {

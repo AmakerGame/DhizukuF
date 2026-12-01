@@ -51,6 +51,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
@@ -85,13 +86,14 @@ fun LogsPage(
     viewModel: LogsViewModel = koinViewModel()
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val export = rememberLogExporter()
     val focusManager = LocalFocusManager.current
     var opened by remember { mutableStateOf<LogEntry?>(null) }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(resources) {
         // Translated event titles are part of what the search looks at.
-        viewModel.provideTitles(LogEvent.entries.associateWith { context.getString(it.titleRes()) })
+        viewModel.provideTitles(LogEvent.entries.associateWith { resources.getString(it.titleRes()) })
         viewModel.load()
         // New entries while the screen is open: reload shortly after the last one (not once per entry).
         LogManager.changes.drop(1).collectLatest {

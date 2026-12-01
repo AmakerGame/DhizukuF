@@ -1,5 +1,6 @@
 package com.EdS.DhizukuF.dish
 
+import android.annotation.SuppressLint
 import com.EdS.DhizukuF.logging.LogManager
 
 import com.EdS.DhizukuF.logging.LogLevel
@@ -88,6 +89,7 @@ object DishEngine : KoinComponent {
     private val appRepo by inject<AppRepo>()
     private val settingsRepo by inject<SettingsRepo>()
 
+    @SuppressLint("StaticFieldLeak") // binder(context) stores only context.applicationContext.
     private var binder: DishBinder? = null
 
     @Synchronized
@@ -112,7 +114,18 @@ object DishEngine : KoinComponent {
             Verdict.Allowed -> {
                 // The journal (Settings > Logs): only the first words of the command, never the values behind them.
                 val logging = LogManager.isActive(LogCategory.Command)
-                val summary = if (logging) LogManager.summarize(args, if (args.firstOrNull() in setOf("batch", "api", "call")) 2 else 3) else ""
+                val firstArg = args.firstOrNull()
+                val summary = if (!logging) "" else if (firstArg?.equals("batch", ignoreCase = true) == true) {
+                    // Batch entries are complete command lines in single arguments; never log them verbatim.
+                    "batch (${(args.size - 1).coerceAtLeast(0)} commands)"
+                } else {
+                    LogManager.summarize(
+                        args,
+                        if (firstArg?.equals("api", ignoreCase = true) == true ||
+                            firstArg?.equals("call", ignoreCase = true) == true
+                        ) 2 else 3
+                    )
+                }
                 if (logging) LogManager.log(LogEvent.CommandFromApp, uid = uid, command = summary, message = "dish")
                 val result = runLimited {
                     DishCommands(context, uid, settingsRepo.isDangerousEnabled).execute(args)
@@ -121,7 +134,8 @@ object DishEngine : KoinComponent {
                     LogManager.log(
                         if (result.code == 0) LogEvent.CommandCompleted else LogEvent.CommandFailed,
                         uid = uid, command = summary,
-                        result = statusLine(result.out + result.err) ?: "exit code ${result.code}",
+                        // Command output can contain settings values or API return data. Keep it out of the journal.
+                        result = "exit code ${result.code}",
                         message = "dish, exit code ${result.code}"
                     )
                 }
@@ -210,15 +224,6 @@ object DishEngine : KoinComponent {
 
     private fun packageOf(context: Context, uid: Int): String =
         context.packageManager.getPackagesForUid(uid)?.firstOrNull() ?: "?"
-
-    /**
-     * The last line of the output when it is dish's own status line (`OK: ...` / `NOT DONE: ...`). Anything else
-     * can hold values of the device (a setting, a list of apps), so it is not copied into the journal.
-     */
-    private fun statusLine(text: String): String? {
-        val last = text.lineSequence().map { it.trim() }.lastOrNull { it.isNotEmpty() } ?: return null
-        return if (last.startsWith("OK") || last.startsWith("NOT DONE")) last.take(160) else null
-    }
 
     private fun runLimited(block: () -> DishCommands.Result): DishCommands.Result {
         val future = try {

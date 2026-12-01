@@ -18,6 +18,7 @@ package android.content.pm;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.annotation.SuppressLint;
 
 import com.android.modules.utils.BaseParceledListSlice;
 
@@ -30,6 +31,8 @@ import java.util.List;
  * @hide
  * @see BaseParceledListSlice
  */
+// Compile-time API stub only; Android supplies the real Parcelable implementation at runtime.
+@SuppressLint("ParcelCreator")
 public class ParceledListSlice<T extends Parcelable> extends BaseParceledListSlice<T> {
     public ParceledListSlice(List<T> list) {
     }

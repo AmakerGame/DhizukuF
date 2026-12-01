@@ -432,8 +432,6 @@ private fun ConfirmBar(
 
                             else -> dataLossWarningShow = true
                         }
-                        // `when` above is a statement (its branches assign); keep it out of the lambda result.
-                        Unit
                     }
                 }
             )

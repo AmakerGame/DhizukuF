@@ -1,5 +1,6 @@
 package com.EdS.DhizukuF.server
 
+import android.os.Build
 import android.os.IBinder
 import android.util.Log
 import org.lsposed.hiddenapibypass.HiddenApiBypass
@@ -42,7 +43,9 @@ object DangerousCalls {
         "setKeyguardDisabled", "setStatusBarDisabled",
         "setGlobalPrivateDnsModeSpecifiedHost", "setGlobalPrivateDnsModeOpportunistic",
         "setLockTaskPackages", "setLockTaskFeatures",
-        "setAlwaysOnVpnPackage", "setTime", "setTimeZone", "setPermittedInputMethods",
+        "setAlwaysOnVpnPackage", "setTime", "setTimeZone", "setMaximumTimeToLock",
+        "setAutoTimeEnabled", "setAutoTimeZoneEnabled", "setBackupServiceEnabled",
+        "setPermittedInputMethods", "setPermittedAccessibilityServices", "setUsbDataSignalingEnabled",
         "clearDeviceOwner", "clearDeviceOwnerApp", "clearProfileOwner", "transferOwnership",
         "forceRemoveActiveAdmin", "removeActiveAdmin",
         "setDeviceOwner", "setProfileOwner", "setActiveAdmin",
@@ -118,7 +121,10 @@ object DangerousCalls {
     private fun loadNames(descriptor: String): Map<Int, String> = try {
         // The constants are hidden API: without the exemption the system hides them from reflection (Android 9+),
         // and the names would stay unknown. It is also set at start-up; setting it twice does no harm.
-        runCatching { HiddenApiBypass.addHiddenApiExemptions("") }
+        // Hidden API enforcement starts on Android 9; older Android releases need no exemption.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            runCatching { HiddenApiBypass.addHiddenApiExemptions("") }
+        }
         val stub = Class.forName("$descriptor\$Stub")
         val result = HashMap<Int, String>()
         for (field in stub.declaredFields) {

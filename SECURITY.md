@@ -19,13 +19,16 @@ device. This page explains how dish is protected and how to report a problem.
   time and queue up to 16 more by default. *Security > Unlimited dish queue* removes that queue limit.
 - **Dangerous commands are off by default.** *Security > Enable dangerous commands* gates reboot,
   clearing app data, writing settings, changing permissions, disabling the keyguard or status bar,
-  enabling ADB, setting private DNS and all direct `dish api` calls. It applies to the regular Dhizuku API too.
+  enabling ADB, setting private DNS, turning the VPN or automatic time off, changing the clock or time zone,
+  disabling backups, changing the screen-lock timeout, and all direct `dish api` calls. It applies to the
+  regular Dhizuku API too.
   The Dhizuku library tells DhizukuF only the name of the API function, so DhizukuF looks at the real action: for
   `remote_transact` it reads the target interface and the transaction code and turns them into the method name
   (`IDevicePolicyManager`, `IUserManager`, `IPackageInstaller`, `IPackageManager`, `IPowerManager`). While the switch
   is off, a call to a dangerous method (wipe, factory reset, removing a user or the owner, ownership transfer,
   password reset, reboot, clearing app data, writing settings, permissions, keyguard, status bar, lock task, VPN,
-  time, input methods, private DNS, uninstalling) is refused with a `SecurityException`. `remote_process`,
+  time, time zone, automatic time, screen-lock timeout, input methods, accessibility services, USB data, backups,
+  private DNS, uninstalling) is refused with a `SecurityException`. `remote_process`,
   `bind_user_service` and `set_delegated_scopes` run client code as the owner or give owner powers away and cannot be
   filtered by method, so they are refused as a whole while the switch is off. With the switch **on**, DhizukuF removes
   all of its dangerous-command filters and dish's self-protection checks: any method available to that client can be
@@ -48,17 +51,18 @@ device. This page explains how dish is protected and how to report a problem.
 - **Approvals are checked on every call.** The caller's signature is read each time (never cached), so an
   app updated with another certificate loses access. Blocked and pending entries are kept: they were
   silently deleted on every service start or package change before.
-- **Least privilege.** Unused storage permissions were removed, the unused FileProvider (it exposed
-  whole directories such as all external storage) was removed, and the boot/owner-change receiver is no
-  longer exported (the system can still deliver its broadcasts).
+- **Least privilege.** Unused storage permissions were removed and the unused FileProvider (it exposed
+  whole directories such as all external storage) was removed. The device-admin receiver requires
+  BIND_DEVICE_ADMIN; the exported dish handshake is rate-limited and checks each Binder caller before
+  granting access. The optional dial-code receiver opens the app only when that setting is enabled.
 - **Compatibility hub.** The hub (`com.rosan.dhizuku`) is signed with the same key as DhizukuF and forwards the Dhizuku
   API only to a DhizukuF with that signature, so a look-alike `com.EdS.DhizukuF` cannot receive the calls of other
   apps; DhizukuF installs and removes only a hub with its own signature. The hub carries the original's exported
   provider and request activity but adds no access: DhizukuF still identifies the calling app of every request and
   applies approvals, blocking, whitelist mode and the dangerous-commands switch. The hub APK is built with the app and
   bundled in it, so it is not downloaded and cannot be swapped in transit.
-- **No backups.** `allowBackup` is off, so the approval database cannot be copied or restored
-  from a backup onto another device.
+- **No backups.** `allowBackup` is off, and explicit rules exclude app files, settings and the approval
+  database from both cloud backup and device-to-device transfer.
 - **Verified changes.** Settings and restrictions are read back after a change, so a refused change
   is reported as `NOT DONE`.
 

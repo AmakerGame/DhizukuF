@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- JDK 17+ (CI uses 21)
+- JDK 21 (the Gradle toolchain used by the app and hub)
 - Android SDK matching the project `compileSdk`
 - Network access for Gradle dependencies
 
