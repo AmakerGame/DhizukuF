@@ -1,4 +1,5 @@
 Now works on Android 6.0+. Signed .apks and .aab in every release.
 Secret code and hide the app (Security): dial *#*#3449858#*#* to open DhizukuF; hide the launcher icon.
 Warning before Shizuku activation counts every user. Dhizuku-API 0.3.0 (Android 8.x fix). More texts translated.
-Fixed: with the Compatibility Hub every app got the service of the first one (update the Hub too). Security: the confirmation is not skipped when the screen lock cannot be asked. The journal is translated.
+Security: dangerous-command protection also covers VPN, time, backups and screen-lock timeout through dish and the Dhizuku API. Command logs omit batch arguments and command output. Android 12+ device transfers exclude app data from backup.
+Fixed: with the Compatibility Hub every app got the service of the first one (update the Hub too). The screen-lock confirmation cannot be skipped when the system cannot show it. The journal is translated.

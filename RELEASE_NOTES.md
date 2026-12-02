@@ -23,6 +23,13 @@
 
 ### Fixed
 
+- **Dangerous-command switch coverage**: turning off the VPN or automatic time, changing the time zone,
+  disabling backups, and changing the screen-lock timeout now require the switch. The Dhizuku API applies
+  the same checks to the corresponding DevicePolicyManager calls.
+- **Private command logs**: batch commands are summarized without their arguments, and command output is
+  no longer copied into the journal where it could contain settings values or API data.
+- **Backup exclusions on Android 12+**: device-to-device transfers now exclude app settings and the
+  approval database, matching the existing no-backup behavior on older Android versions.
 - **Android 6.0 crashes removed**: the settings, the logs and the dish registry used Direct Boot storage
   (`createDeviceProtectedStorageContext`, Android 7+) without a check, which would have crashed the app at start on
   Android 6. They fall back to the normal storage there. The permission icon has a fallback below Android 7.
