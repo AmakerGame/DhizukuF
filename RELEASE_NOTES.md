@@ -23,6 +23,8 @@
 
 ### Fixed
 
+- **dish Android version detection**: the terminal client now reads the real Android API level at runtime instead of
+  reporting API 0. Its version-aware broadcast discovery now prefers the matching Android variant.
 - **Dangerous-command switch coverage**: turning off the VPN or automatic time, changing the time zone,
   disabling backups, and changing the screen-lock timeout now require the switch. The Dhizuku API applies
   the same checks to the corresponding DevicePolicyManager calls.
